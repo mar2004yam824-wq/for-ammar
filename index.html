@@ -1,0 +1,3256 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#F7F2EA" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="For Ammar ♥" />
+  <title>My Little World for Ammar ♥️ | By Maryam</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Firebase Compat SDK for Realtime Cloud Sync -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', '-apple-system', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+          },
+          colors: {
+            linen: '#F7F2EA',
+            almond: '#FDFBF7',
+            sand: '#EFE7DB',
+            oat: '#E3D6C5',
+            cherry: '#A61C3C',
+            cherryBright: '#B91C1C',
+            cherryDeep: '#7F122B',
+            vintageRose: '#D9777F',
+            espresso: '#2C221E',
+            cocoa: '#75645C',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-linen: #F7F2EA;
+      --bg-almond: #FDFBF7;
+      --bg-sand: #EFE7DB;
+      --border-oat: #E3D6C5;
+      --accent-cherry: #A61C3C;
+      --accent-red: #B91C1C;
+      --text-espresso: #2C221E;
+      --text-cocoa: #75645C;
+    }
+
+    body.palette-deep-cherry {
+      --bg-linen: #F5EFE6;
+      --bg-almond: #FCF9F4;
+      --bg-sand: #ECE2D3;
+      --border-oat: #DFCBB7;
+      --accent-cherry: #991B1B;
+      --accent-red: #B91C1C;
+    }
+
+    body.palette-soft-linen {
+      --bg-linen: #FAF6F0;
+      --bg-almond: #FFFFFF;
+      --bg-sand: #F2EBE1;
+      --border-oat: #E7DDD0;
+      --accent-cherry: #B8324F;
+      --accent-red: #C81E3A;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-linen);
+      color: var(--text-espresso);
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Subtle Editorial Paper Grain */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.26;
+      background-image: radial-gradient(rgba(117, 100, 92, 0.14) 0.75px, transparent 0.75px);
+      background-size: 18px 18px;
+    }
+
+    /* Floating Crimson Hearts Layer */
+    .floating-hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .drifting-heart {
+      position: absolute;
+      bottom: -35px;
+      color: var(--accent-red);
+      opacity: 0;
+      animation: driftUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes driftUp {
+      0% { transform: translateY(0) translateX(0) rotate(-8deg) scale(0.8); opacity: 0; }
+      15% { opacity: 0.25; }
+      50% { transform: translateY(-52vh) translateX(14px) rotate(8deg) scale(1); }
+      85% { opacity: 0.18; }
+      100% { transform: translateY(-112vh) translateX(-10px) rotate(-6deg) scale(0.95); opacity: 0; }
+    }
+
+    /* Stationery & Lined Paper */
+    .stationery-sheet {
+      background: linear-gradient(180deg, #FDFBF7 0%, #F9F3E9 100%);
+      border: 1px solid var(--border-oat);
+      box-shadow: 0 12px 34px rgba(44, 34, 30, 0.06), inset 0 0 36px rgba(239, 231, 219, 0.45);
+    }
+
+    .lined-journal {
+      background-color: #FDFBF7;
+      background-image: linear-gradient(to bottom, transparent 31px, rgba(217, 119, 127, 0.22) 32px);
+      background-size: 100% 32px;
+      line-height: 32px;
+    }
+
+    /* Cherry Red Wax Seal */
+    .wax-seal {
+      width: 46px;
+      height: 46px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, #C82348, #8A112C 75%, #6B0B20 100%);
+      box-shadow: 0 5px 14px rgba(138, 17, 44, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.28), inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FDFBF7;
+      border: 2px solid rgba(253, 251, 247, 0.28);
+      position: relative;
+    }
+
+    .wax-seal::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 9999px;
+      border: 1px dashed rgba(253, 251, 247, 0.35);
+    }
+
+    /* Envelope Card */
+    .envelope-item {
+      position: relative;
+      background: linear-gradient(155deg, #FDFBF7 0%, #EFE7DB 100%);
+      border: 1px solid var(--border-oat);
+      border-radius: 22px;
+      box-shadow: 0 8px 24px rgba(44, 34, 30, 0.05);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+
+    .envelope-item.style-cherry {
+      background: linear-gradient(155deg, #FDFBF7 0%, #F6E6E8 100%);
+      border-color: rgba(166, 28, 60, 0.28);
+    }
+
+    .envelope-item.style-kraft {
+      background: linear-gradient(155deg, #FAF3E6 0%, #EBDCC6 100%);
+    }
+
+    .envelope-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      background: linear-gradient(180deg, rgba(227, 214, 197, 0.65) 0%, rgba(239, 231, 219, 0.15) 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      pointer-events: none;
+    }
+
+    .envelope-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 32px rgba(166, 28, 60, 0.1);
+    }
+
+    /* Polaroid Scrapbook Frame */
+    .polaroid-frame {
+      background: #FDFBF7;
+      padding: 14px 14px 34px 14px;
+      border: 1px solid var(--border-oat);
+      box-shadow: 0 10px 26px rgba(44, 34, 30, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .polaroid-frame:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.015) !important;
+      box-shadow: 0 18px 34px rgba(166, 28, 60, 0.12);
+    }
+
+    .linen-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 86px;
+      height: 22px;
+      background: rgba(239, 231, 219, 0.9);
+      border-left: 1px dashed rgba(117, 100, 92, 0.35);
+      border-right: 1px dashed rgba(117, 100, 92, 0.35);
+      box-shadow: 0 2px 5px rgba(44, 34, 30, 0.05);
+      z-index: 10;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinVinyl 9s linear infinite;
+    }
+
+    .page-enter {
+      animation: pageEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes heartFloatPop {
+      0% { transform: scale(0.4) translateY(0); opacity: 1; }
+      100% { transform: scale(1.3) translateY(-72px); opacity: 0; }
+    }
+    .heart-spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      color: #B91C1C;
+      animation: heartFloatPop 0.9s ease-out forwards;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-linen); }
+    ::-webkit-scrollbar-thumb { background: var(--border-oat); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-cherry); }
+
+    @media print {
+      body * { visibility: hidden; }
+      #print-sheet, #print-sheet * { visibility: visible; }
+      #print-sheet {
+        position: absolute;
+        inset: 0;
+        background: #FFFFFF !important;
+        color: #2C221E !important;
+        padding: 32px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#A61C3C]/15 selection:text-[#A61C3C]">
+
+  <!-- Drifting Crimson Hearts & Paper Grain -->
+  <div id="floating-hearts" class="floating-hearts-layer"></div>
+  <div class="paper-grain"></div>
+
+  <!-- Hidden Print / PDF Sheet -->
+  <div id="print-sheet" class="hidden"></div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-stack" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 pointer-events-none w-[92%] max-w-md"></div>
+
+  <!-- Visitor Preview Banner -->
+  <div id="preview-mode-bar" class="hidden bg-[#A61C3C] text-[#FDFBF7] text-xs py-2 px-4 text-center flex items-center justify-center gap-3 z-50">
+    <span>Viewing as Ammar (Read-Only Visitor Mode) ♥</span>
+    <button onclick="exitVisitorPreview()" class="underline font-semibold bg-white/15 px-3 py-0.5 rounded-full hover:bg-white/25 transition">
+      Return to Maryam's Studio
+    </button>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#F7F2EA]/90 border-b border-[#E3D6C5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Title -->
+      <div onclick="navigateTo('home')" class="flex items-center gap-3 cursor-pointer group min-w-0">
+        <div class="w-10 h-10 rounded-full bg-[#FDFBF7] border border-[#E3D6C5] flex items-center justify-center shadow-2xs group-hover:border-[#A61C3C]/40 transition shrink-0">
+          <span class="text-[#B91C1C] text-lg leading-none">♥</span>
+        </div>
+        <div class="truncate">
+          <h1 class="font-serif font-bold text-lg sm:text-xl text-[#2C221E] tracking-tight leading-none truncate">
+            My Little World for Ammar <span class="text-[#B91C1C]">♥</span>
+          </h1>
+          <div class="flex items-center gap-2 mt-1">
+            <p class="font-hand text-sm text-[#75645C] leading-none">crafted by Maryam</p>
+            <span id="sync-pill" class="text-[10px] px-2 py-0.5 rounded-full bg-[#EFE7DB] text-[#75645C] font-medium">Local</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="openGlobalSearch()" class="px-3 py-2 rounded-full bg-[#FDFBF7] hover:bg-[#EFE7DB] border border-[#E3D6C5] text-[#2C221E] transition flex items-center gap-1.5 text-xs font-medium" title="Search our world">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-[#A61C3C]"></i>
+          <span class="hidden md:inline">Search</span>
+        </button>
+
+        <button onclick="navigateTo('favorites')" class="p-2.5 rounded-full bg-[#FDFBF7] hover:bg-[#EFE7DB] border border-[#E3D6C5] text-[#B91C1C] transition" title="Saved Favorites">
+          <i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i>
+        </button>
+
+        <button id="sound-btn" onclick="toggleSound()" class="p-2.5 rounded-full bg-[#FDFBF7] hover:bg-[#EFE7DB] border border-[#E3D6C5] text-[#75645C] transition" title="Toggle gentle envelope chime">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+        </button>
+
+        <button onclick="cyclePalette()" class="p-2.5 rounded-full bg-[#FDFBF7] hover:bg-[#EFE7DB] border border-[#E3D6C5] text-[#75645C] transition" title="Switch warm linen tone">
+          <i data-lucide="sun-medium" class="w-3.5 h-3.5"></i>
+        </button>
+
+        <!-- Maryam's Private Studio Button -->
+        <button onclick="openAdminGate()" id="maryam-studio-btn" class="p-2.5 rounded-full bg-[#FDFBF7] hover:bg-[#EFE7DB] border border-[#E3D6C5] text-[#75645C] hover:text-[#A61C3C] transition flex items-center gap-1.5" title="Maryam's Studio">
+          <i data-lucide="feather" class="w-3.5 h-3.5 text-[#A61C3C]"></i>
+          <span id="studio-btn-label" class="hidden sm:inline text-xs font-medium text-[#75645C]">Maryam</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileDrawer()" class="lg:hidden p-2.5 rounded-full bg-[#2C221E] text-[#FDFBF7]">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Sub-Navigation -->
+    <nav class="hidden lg:block border-t border-[#E3D6C5]/70 bg-[#FDFBF7]/80">
+      <div id="desktop-nav" class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-1 overflow-x-auto text-xs font-medium"></div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-[#2C221E]/35 backdrop-blur-xs" onclick="toggleMobileDrawer()"></div>
+    <div class="absolute top-0 left-0 bottom-0 w-72 max-w-[84vw] bg-[#FDFBF7] border-r border-[#E3D6C5] shadow-2xl flex flex-col">
+      <div class="p-5 bg-[#EFE7DB]/70 border-b border-[#E3D6C5] flex items-center justify-between">
+        <div>
+          <div class="font-serif font-bold text-lg text-[#2C221E]">For Ammar <span class="text-[#B91C1C]">♥</span></div>
+          <div class="font-hand text-base text-[#75645C]">made by Maryam</div>
+        </div>
+        <button onclick="toggleMobileDrawer()" class="p-2 rounded-full bg-[#FDFBF7] border border-[#E3D6C5] text-[#75645C]">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="mobile-nav" class="flex-1 overflow-y-auto p-3 space-y-1"></div>
+      <div class="p-4 border-t border-[#E3D6C5] bg-[#F7F2EA] flex items-center justify-between text-xs text-[#75645C]">
+        <span>Crafted with love ♥</span>
+        <button onclick="toggleMobileDrawer(); openAdminGate();" class="text-[#A61C3C] font-semibold underline">Maryam's Studio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Editorial Content Area -->
+  <main id="app-root" class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 pb-28"></main>
+
+  <!-- Floating Crimson Heart Home Button -->
+  <button onclick="navigateTo('home'); popHearts(event)" title="Return to Entrance"
+    class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[#A61C3C] hover:bg-[#B91C1C] text-[#FDFBF7] shadow-lg shadow-[#A61C3C]/25 hover:scale-105 active:scale-95 transition flex items-center justify-center border-2 border-[#FDFBF7]">
+    <span class="text-lg leading-none">♥</span>
+  </button>
+
+  <!-- Modal Dialog -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 hidden bg-[#2C221E]/45 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="modal-card" class="bg-[#FDFBF7] border border-[#E3D6C5] rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative page-enter"></div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. CLOUD SYNC & PERMANENT STORAGE CONFIGURATION
+    // =========================================================
+    // Pre-configured for Maryam's Firebase project ("for-ammar").
+    // Also supports pasting the full firebaseConfig JSON in Maryam's Studio.
+    const DEFAULT_FIREBASE_CONFIG = {
+      projectId: "for-ammar",
+      databaseURL: "https://for-ammar-default-rtdb.firebaseio.com"
+    };
+
+    const STORAGE_KEY = 'maryam_for_ammar_world_v2';
+    const FB_CONFIG_KEY = 'maryam_for_ammar_fb_config';
+
+    let dbRef = null;
+    let isCloudConnected = false;
+    let isAdminLoggedIn = false;
+    let isPreviewAsAmmar = false;
+
+    function canEdit() {
+      return isAdminLoggedIn && !isPreviewAsAmmar;
+    }
+
+    // =========================================================
+    // 2. INITIAL EDITORIAL DATA
+    // =========================================================
+    const DEFAULT_DATA = {
+      settings: {
+        startDate: '2024-02-14',
+        counterLabel: 'Days Since Our Story Began',
+        smallThingToday: 'Today I saw the soft afternoon light by the window and immediately thought of your calm smile. I wish you were sitting right across from me with a warm cup of coffee. ♥',
+        messageOfTheDay: 'Ammar, having you in my life turned ordinary days into quiet poetry. Every small moment feels softer, safer, and infinitely more meaningful because of you.',
+        dailyQuotes: [
+          'You are not just someone I love; you are the quiet place my heart returns to.',
+          'Every time I look at you, I find another small reason to fall in love all over again.',
+          'With you, Ammar, even the simplest afternoon becomes a memory worth keeping forever.',
+          'I love the gentle way you make everything in the world feel lighter.',
+          'If I could live this life a thousand times, I would still choose you in every single one.'
+        ],
+        pastMemoryFilter: 'anytime',
+        adminPin: '2424',
+        palette: 'default',
+        soundEnabled: true
+      },
+      diaries: [
+        {
+          id: 'diary_1',
+          title: 'A Quiet Evening Thinking of You',
+          content: 'The evening was calm today, and yet my mind kept drifting back to our last conversation. Whenever I see something lovely during my day, my very first instinct is to tell you about it. Writing these lines down so I never lose the warmth of how much you mean to me.',
+          date: '2026-11-28',
+          time: '09:15 PM',
+          mood: '🥰',
+          topic: 'Our Days',
+          mediaUrl: '',
+          mediaType: 'image',
+          isSample: true
+        },
+        {
+          id: 'diary_2',
+          title: 'Morning Coffee & Gentle Thoughts',
+          content: 'Started the morning with warm coffee and a quiet smile remembering your laugh. It is a rare blessing to have someone whose mere presence brings peace to your heart.',
+          date: '2026-11-24',
+          time: '10:05 AM',
+          mood: '☕',
+          topic: 'Feelings',
+          mediaUrl: '',
+          mediaType: 'image',
+          isSample: true
+        }
+      ],
+      letters: [
+        {
+          id: 'let_1',
+          title: 'To Ammar, Every Morning',
+          category: 'Morning Letters',
+          envelopeStyle: 'linen',
+          date: '2026-11-29',
+          content: 'Good morning to my favorite person,\n\nI wanted these words to be the very first warmth that reaches your heart today. I hope your day unfolds gently, filled with ease, small victories, and that smile of yours I adore so much. Never forget that there is a heart praying for you in every quiet moment.\n\nForever yours,\nMaryam ♥',
+          isFavorite: true,
+          isShareable: true,
+          isDraft: false,
+          isSample: true
+        },
+        {
+          id: 'let_2',
+          title: 'When I Miss You Suddenly',
+          category: 'Missing You',
+          envelopeStyle: 'cherry',
+          date: '2026-11-26',
+          content: 'Dearest Ammar,\n\nSometimes missing you arrives without warning—in the middle of a busy afternoon or the stillness of night—and I find myself opening these pages just to tell you how deeply I miss your voice and your presence beside me. You are my little home.',
+          isFavorite: true,
+          isShareable: false,
+          isDraft: false,
+          isSample: true
+        },
+        {
+          id: 'let_3',
+          title: 'Thank You for Being You',
+          category: 'Gratitude',
+          envelopeStyle: 'kraft',
+          date: '2026-11-21',
+          content: 'I am writing this letter simply to thank you—for your patience, your kindness, and the way you notice even the smallest details about me. Your presence heals every tiring part of my day.',
+          isFavorite: false,
+          isShareable: true,
+          isDraft: false,
+          isSample: true
+        }
+      ],
+      openWhen: [
+        {
+          id: 'ow_1',
+          condition: 'Open when you are sad',
+          icon: '🌧️',
+          unlockDate: '',
+          content: 'My love, I know some days feel heavier than others, but I want you to remember you never carry anything alone. My heart is right beside you in every step. Take a slow breath, smile softly for me, and trust that this cloud will pass. ♥'
+        },
+        {
+          id: 'ow_2',
+          condition: 'Open when you miss me',
+          icon: '💌',
+          unlockDate: '',
+          content: 'If you opened this envelope right now, know that my heart is thinking of you at this very second too! Close your eyes for a moment and imagine me smiling at you and whispering: I love you more than words can hold.'
+        },
+        {
+          id: 'ow_3',
+          condition: 'Open when you need a smile',
+          icon: '🌸',
+          unlockDate: '',
+          content: 'Remember the times we laughed until we couldn’t catch our breath? Your laugh is my favorite melody in this entire world—please don’t keep it hidden today, Ammar. ✨'
+        },
+        {
+          id: 'ow_4',
+          condition: 'Open when you feel tired',
+          icon: '☕',
+          unlockDate: '',
+          content: 'You work so hard, and I am endlessly proud of you. Please rest for a little while, drink something warm, and remember how deeply appreciated you are.'
+        },
+        {
+          id: 'ow_5',
+          condition: 'Open when you need encouragement',
+          icon: '⭐',
+          unlockDate: '',
+          content: 'You are capable of overcoming anything standing in front of you, Ammar. I believe in your strength and your heart without limits, and I will always be your biggest supporter.'
+        },
+        {
+          id: 'ow_6',
+          condition: 'Open when things don’t go as planned',
+          icon: '🕊️',
+          unlockDate: '',
+          content: 'It’s okay, my love. Sometimes life detours only to lead us toward something far gentler and better. What matters most is that we have each other.'
+        },
+        {
+          id: 'ow_7',
+          condition: 'Open on your birthday',
+          icon: '🎂',
+          unlockDate: '',
+          content: 'Happy Birthday to the light of my days! Another year graces your life, and my greatest wish is to stand beside you through every year ahead as we turn all our dreams into memories. ♥'
+        },
+        {
+          id: 'ow_8',
+          condition: 'Open when you want to know how much I love you',
+          icon: '♥',
+          unlockDate: '',
+          content: 'I love you beyond measure—in the big moments, in the quiet pauses, and in all the tiny habits no one else notices. Loving you is the easiest, truest thing my heart has ever done.'
+        }
+      ],
+      memories: [
+        {
+          id: 'mem_1',
+          title: 'The First Time We Met',
+          category: 'First Meeting',
+          date: '2024-02-14',
+          location: 'A day etched in gold',
+          description: 'The moment time seemed to slow down. Your first glance and warm smile became the opening page of my favorite story.',
+          imageUrl: '',
+          rotation: '-1.8deg',
+          isSample: true
+        },
+        {
+          id: 'mem_2',
+          title: 'Our First Long Conversation',
+          category: 'First Conversation',
+          date: '2024-02-16',
+          location: 'Hours that felt like minutes',
+          description: 'We talked without noticing the clock, and I discovered how effortlessly your soul felt like home.',
+          imageUrl: '',
+          rotation: '1.4deg',
+          isSample: true
+        },
+        {
+          id: 'mem_3',
+          title: 'An Unforgettable Evening Walk',
+          category: 'Places We Visited',
+          date: '2025-04-10',
+          location: 'Under soft evening lights',
+          description: 'Walking side by side and talking about our future dreams remains one of the happiest memories I hold.',
+          imageUrl: '',
+          rotation: '-1.2deg',
+          isSample: true
+        }
+      ],
+      thingsILove: [
+        { id: 'love_1', text: 'The way your eyes light up when something small makes you happy ♥', tag: 'Your Smile' },
+        { id: 'love_2', text: 'Your calm, steady voice that brings instant peace to my heart', tag: 'Your Voice' },
+        { id: 'love_3', text: 'How you remember tiny details I only mentioned in passing', tag: 'Your Care' },
+        { id: 'love_4', text: 'Your quiet kindness that shows in your actions before your words', tag: 'Your Heart' },
+        { id: 'love_5', text: 'The way you say my name as if it were the gentlest word in the world', tag: 'Little Details' },
+        { id: 'love_6', text: 'How safe and supported I feel whenever you are near', tag: 'Your Presence' }
+      ],
+      somedayList: [
+        { id: 'wish_1', title: 'Walk together in Najaf at sunset and make timeless memories', status: 'planning', note: 'Slow steps, warm breeze, and endless talks' },
+        { id: 'wish_2', title: 'Have breakfast together in a cozy café', status: 'not_yet', note: 'Fresh coffee and quiet laughter' },
+        { id: 'wish_3', title: 'Take candid Polaroids together', status: 'achieved', note: 'Saved right here in our scrapbook ♥' },
+        { id: 'wish_4', title: 'Travel to a new city together', status: 'not_yet', note: 'Exploring unfamiliar streets hand in hand' },
+        { id: 'wish_5', title: 'Go somewhere new we have never been before', status: 'planning', note: 'A little adventure just for the two of us' }
+      ],
+      songs: [
+        {
+          id: 'song_1',
+          title: 'Agmal Ehsas',
+          artist: 'Elissa',
+          link: 'https://www.youtube.com/results?search_query=Agmal+Ehsas+Elissa',
+          whyChosen: 'Because every lyric captures the exact feeling you brought into my life, Ammar.',
+          associatedMemory: 'Listened to it while thinking of the very first time we met.'
+        },
+        {
+          id: 'song_2',
+          title: 'Habibi Ya Nour El Ain',
+          artist: 'Amr Diab',
+          link: 'https://www.youtube.com/results?search_query=Habibi+Ya+Nour+El+Ain',
+          whyChosen: 'It fills my heart with warmth and reminds me of your bright smile.',
+          associatedMemory: 'A melody tied to our happiest, brightest days together.'
+        }
+      ],
+      littleThings: [
+        {
+          id: 'lt_1',
+          type: 'Quote You Said',
+          title: 'Words of yours I keep replaying',
+          detail: 'When you told me, "Don’t worry, I’m always right here with you"—I felt like I held the entire world.',
+          date: '2026-11-24',
+          imageUrl: ''
+        },
+        {
+          id: 'lt_2',
+          type: 'Place That Reminds Me of You',
+          title: 'Our favorite afternoon street',
+          detail: 'Every time I pass by, I remember our conversations and catch myself smiling.',
+          date: '2026-11-18',
+          imageUrl: ''
+        },
+        {
+          id: 'lt_3',
+          type: 'Daily Detail',
+          title: 'A tiny crimson rose on my way',
+          detail: 'Saw it this morning and wished I could hand it to you right away.',
+          date: '2026-11-27',
+          imageUrl: ''
+        }
+      ],
+      futureLetters: [
+        {
+          id: 'fl_1',
+          title: 'To Ammar in 2027',
+          occasion: 'Our Next Anniversary',
+          unlockDate: '2027-02-14T00:00',
+          recipient: 'For Ammar',
+          content: 'If you are reading these words now, Ammar, another year of love has passed with us side by side. I hope we have checked off many of the dreams we wrote here, and that our love has only grown deeper. ♥'
+        },
+        {
+          id: 'fl_2',
+          title: 'An Unlocked Time Capsule Note',
+          occasion: 'A Little Surprise',
+          unlockDate: '2026-11-01T00:00',
+          recipient: 'For Both of Us',
+          content: 'A small proof across time that in every season and every date, my heart is writing for you.'
+        }
+      ],
+      calendarEvents: [
+        { id: 'ev_1', date: '2026-11-14', title: 'A Special Milestone ♥', note: 'A date close to my heart' },
+        { id: 'ev_2', date: '2026-12-10', title: 'A Day We Are Looking Forward To', note: 'Counting down the moments' }
+      ],
+      customSections: []
+    };
+
+    let appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    let currentRoute = 'home';
+    let calendarCursor = new Date();
+    let activePastMemory = null;
+    let countdownTimer = null;
+    let activeSongId = null;
+
+    const LETTER_CATEGORIES = [
+      'Morning Letters',
+      'Before Sleep',
+      'Missing You',
+      'Random Love Notes',
+      'Things I Want to Tell You',
+      'Gratitude',
+      'On Hard Days',
+      'Little Details',
+      'Letters for the Future'
+    ];
+
+    const MEMORY_CATEGORIES = [
+      'All',
+      'First Meeting',
+      'First Conversation',
+      'Funny Moments',
+      'Special Days',
+      'Unforgettable Moments',
+      'Shared Photos',
+      'Places We Visited',
+      'Little Details About Ammar'
+    ];
+
+    // =========================================================
+    // 3. LOCAL + CLOUD SYNC ENGINE
+    // =========================================================
+    function updateSyncPill(status, label) {
+      const pill = document.getElementById('sync-pill');
+      if (!pill) return;
+      pill.textContent = label;
+      if (status === 'live') {
+        pill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-900/10 text-emerald-900 font-semibold';
+      } else if (status === 'syncing') {
+        pill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-[#A61C3C]/10 text-[#A61C3C] font-semibold';
+      } else {
+        pill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-[#EFE7DB] text-[#75645C] font-medium';
+      }
+    }
+
+    function initCloudSync() {
+      try {
+        let cfg = DEFAULT_FIREBASE_CONFIG;
+        const savedCfg = localStorage.getItem(FB_CONFIG_KEY);
+        if (savedCfg) {
+          cfg = JSON.parse(savedCfg);
+        }
+        if (!cfg || !cfg.databaseURL || typeof firebase === 'undefined') {
+          updateSyncPill('local', 'Local');
+          return;
+        }
+        if (!firebase.apps.length) {
+          firebase.initializeApp(cfg);
+        }
+        const db = firebase.database();
+        dbRef = db.ref('ammar_world_data');
+        updateSyncPill('syncing', 'Connecting...');
+
+        dbRef.on('value', (snapshot) => {
+          isCloudConnected = true;
+          updateSyncPill('live', 'Live Sync ♥');
+          const val = snapshot.val();
+          if (val && val.settings) {
+            appData = {
+              ...DEFAULT_DATA,
+              ...val,
+              settings: { ...DEFAULT_DATA.settings, ...(val.settings || {}) }
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            applyPalette(appData.settings.palette);
+            renderNav();
+            renderView();
+          } else {
+            // Seed initial data to cloud if database is currently empty
+            dbRef.set(appData);
+          }
+        }, (err) => {
+          console.warn('Cloud sync fallback to local:', err);
+          updateSyncPill('local', 'Local');
+        });
+      } catch (e) {
+        updateSyncPill('local', 'Local');
+      }
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appData = {
+            ...DEFAULT_DATA,
+            ...parsed,
+            settings: { ...DEFAULT_DATA.settings, ...(parsed.settings || {}) }
+          };
+        }
+      } catch (e) {
+        console.warn('Using starter data.');
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        if (dbRef) {
+          updateSyncPill('syncing', 'Saving...');
+          dbRef.set(appData)
+            .then(() => updateSyncPill('live', 'Live Sync ♥'))
+            .catch(() => updateSyncPill('local', 'Local Saved'));
+        }
+      } catch (e) {
+        showToast('Storage limit reached—try smaller images.');
+      }
+    }
+
+    // =========================================================
+    // 4. AESTHETIC AMBIENCE (RED HEARTS, CHIME, PALETTE)
+    // =========================================================
+    function initFloatingRedHearts() {
+      const layer = document.getElementById('floating-hearts');
+      if (!layer) return;
+      const glyphs = ['♥', '♡', '♥', '❤'];
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'drifting-heart';
+        heart.textContent = glyphs[i % glyphs.length];
+        heart.style.left = `${Math.random() * 98}%`;
+        heart.style.fontSize = `${10 + Math.random() * 12}px`;
+        heart.style.animationDuration = `${14 + Math.random() * 16}s`;
+        heart.style.animationDelay = `${Math.random() * 12}s`;
+        layer.appendChild(heart);
+      }
+    }
+
+    function playEnvelopeChime() {
+      if (!appData.settings.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const freqs = [440, 554.37, 659.25, 880];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.07);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.055, now + idx * 0.07 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.07 + 0.85);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.07);
+          osc.stop(now + idx * 0.07 + 0.9);
+        });
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      appData.settings.soundEnabled = !appData.settings.soundEnabled;
+      saveData();
+      updateSoundButton();
+      showToast(appData.settings.soundEnabled ? 'Gentle envelope chime enabled 🔔' : 'Sound muted 🔇');
+    }
+
+    function updateSoundButton() {
+      const btn = document.getElementById('sound-btn');
+      if (!btn) return;
+      btn.innerHTML = appData.settings.soundEnabled
+        ? '<i data-lucide="volume-2" class="w-3.5 h-3.5 text-[#A61C3C]"></i>'
+        : '<i data-lucide="volume-x" class="w-3.5 h-3.5 text-[#75645C]"></i>';
+      lucide.createIcons();
+    }
+
+    function cyclePalette() {
+      const order = ['default', 'deep-cherry', 'soft-linen'];
+      const labels = {
+        'default': 'Warm Linen & Cherry Red ♥',
+        'deep-cherry': 'Vintage Parchment & Crimson 🍒',
+        'soft-linen': 'Almond Cream & Rose 🕯️'
+      };
+      const next = order[(order.indexOf(appData.settings.palette) + 1) % order.length];
+      appData.settings.palette = next;
+      applyPalette(next);
+      saveData();
+      showToast(`Palette: ${labels[next]}`);
+    }
+
+    function applyPalette(p) {
+      document.body.classList.remove('palette-deep-cherry', 'palette-soft-linen');
+      if (p === 'deep-cherry') document.body.classList.add('palette-deep-cherry');
+      if (p === 'soft-linen') document.body.classList.add('palette-soft-linen');
+    }
+
+    function popHearts(e) {
+      const x = e && e.clientX ? e.clientX : window.innerWidth / 2;
+      const y = e && e.clientY ? e.clientY : window.innerHeight / 2;
+      for (let i = 0; i < 7; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'heart-spark';
+        spark.textContent = i % 2 === 0 ? '♥' : '♡';
+        spark.style.left = `${x + (Math.random() - 0.5) * 56}px`;
+        spark.style.top = `${y + (Math.random() - 0.5) * 28}px`;
+        spark.style.fontSize = `${13 + Math.random() * 10}px`;
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 900);
+      }
+    }
+
+    function showToast(message) {
+      const stack = document.getElementById('toast-stack');
+      const el = document.createElement('div');
+      el.className = 'bg-[#FDFBF7] border border-[#E3D6C5] text-[#2C221E] px-4 py-3 rounded-2xl shadow-lg flex items-center justify-between gap-3 text-xs sm:text-sm font-medium page-enter pointer-events-auto';
+      el.innerHTML = `<span>${message}</span><span class="text-[#B91C1C]">♥</span>`;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function esc(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '';
+      try {
+        return new Date(dateStr).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+      } catch {
+        return dateStr;
+      }
+    }
+
+    function getElapsedSince(startStr) {
+      const start = new Date(startStr || '2024-02-14');
+      const diff = Math.max(0, Date.now() - start.getTime());
+      return {
+        days: Math.floor(diff / 86400000),
+        hours: Math.floor((diff / 3600000) % 24),
+        minutes: Math.floor((diff / 60000) % 60)
+      };
+    }
+
+    function processImageUpload(input, onDone) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const max = 850;
+          let w = img.width, h = img.height;
+          if (w > max || h > max) {
+            if (w > h) { h = Math.round((h * max) / w); w = max; }
+            else { w = Math.round((w * max) / h); h = max; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          onDone(canvas.toDataURL('image/jpeg', 0.8));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================
+    // 5. NAVIGATION & ROUTING
+    // =========================================================
+    function getRoutes() {
+      const list = [
+        { id: 'home', label: 'Entrance', icon: '🏡' },
+        { id: 'diary', label: 'My Daily Journal', icon: '📔' },
+        { id: 'letters', label: 'Letters', icon: '💌' },
+        { id: 'open-when', label: 'Open When…', icon: '✉️' },
+        { id: 'memories', label: 'Memories', icon: '📸' },
+        { id: 'love-list', label: 'What I Love', icon: '♥' },
+        { id: 'someday', label: 'Someday', icon: '✨' },
+        { id: 'songs', label: 'Our Songs', icon: '🎶' },
+        { id: 'little-things', label: 'Little Things', icon: '🌸' },
+        { id: 'future', label: 'Time Capsules', icon: '⏳' },
+        { id: 'calendar', label: 'Calendar', icon: '📅' },
+        { id: 'past', label: 'From the Past', icon: '🕰️' },
+        { id: 'everything', label: 'Everything I Wrote', icon: '📜' },
+      ];
+      (appData.customSections || []).forEach(sec => {
+        list.push({ id: `custom_${sec.id}`, label: sec.title, icon: sec.emoji || '🎀' });
+      });
+      if (canEdit()) {
+        list.push({ id: 'studio', label: 'Maryam’s Studio', icon: '👑' });
+      }
+      return list;
+    }
+
+    function renderNav() {
+      const routes = getRoutes();
+      const desktop = document.getElementById('desktop-nav');
+      const mobile = document.getElementById('mobile-nav');
+
+      if (desktop) {
+        desktop.innerHTML = routes.map(r => `
+          <button onclick="navigateTo('${r.id}')"
+            class="px-3 py-1.5 rounded-full whitespace-nowrap transition flex items-center gap-1.5 ${currentRoute === r.id ? 'bg-[#A61C3C] text-[#FDFBF7] shadow-2xs' : 'text-[#2C221E] hover:bg-[#EFE7DB]'}">
+            <span class="${r.icon === '♥' ? 'text-[#B91C1C]' : ''} ${currentRoute === r.id ? '!text-white' : ''}">${r.icon}</span>
+            <span>${esc(r.label)}</span>
+          </button>
+        `).join('');
+      }
+
+      if (mobile) {
+        mobile.innerHTML = routes.map(r => `
+          <button onclick="navigateTo('${r.id}'); toggleMobileDrawer()"
+            class="w-full px-3.5 py-2.5 rounded-2xl text-left text-sm font-medium transition flex items-center gap-3 ${currentRoute === r.id ? 'bg-[#EFE7DB] text-[#A61C3C] font-semibold' : 'text-[#2C221E] hover:bg-[#F7F2EA]'}">
+            <span>${r.icon}</span>
+            <span>${esc(r.label)}</span>
+          </button>
+        `).join('');
+      }
+
+      const studioLabel = document.getElementById('studio-btn-label');
+      if (studioLabel) {
+        studioLabel.textContent = canEdit() ? 'Studio Active' : 'Maryam';
+      }
+    }
+
+    function toggleMobileDrawer() {
+      document.getElementById('mobile-drawer').classList.toggle('hidden');
+    }
+
+    function navigateTo(routeId) {
+      currentRoute = routeId;
+      if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
+      renderNav();
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderView() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      if (currentRoute === 'home') viewHome(root);
+      else if (currentRoute === 'diary') viewDiary(root);
+      else if (currentRoute === 'letters') viewLetters(root);
+      else if (currentRoute === 'open-when') viewOpenWhen(root);
+      else if (currentRoute === 'memories') viewMemories(root);
+      else if (currentRoute === 'love-list') viewLoveList(root);
+      else if (currentRoute === 'someday') viewSomeday(root);
+      else if (currentRoute === 'songs') viewSongs(root);
+      else if (currentRoute === 'little-things') viewLittleThings(root);
+      else if (currentRoute === 'future') viewFutureLetters(root);
+      else if (currentRoute === 'calendar') viewCalendar(root);
+      else if (currentRoute === 'past') viewPastMemory(root);
+      else if (currentRoute === 'everything') viewEverything(root);
+      else if (currentRoute === 'favorites') viewFavorites(root);
+      else if (currentRoute === 'studio' && canEdit()) viewAdminStudio(root);
+      else if (currentRoute.startsWith('custom_')) viewCustomSection(root, currentRoute.replace('custom_', ''));
+      else viewHome(root);
+
+      lucide.createIcons();
+    }
+
+    // =========================================================
+    // 6. HOME VIEW (ENTRANCE TO AMMAR'S WORLD)
+    // =========================================================
+    function viewHome(root) {
+      const greetings = [
+        'Every visit from you fills this quiet corner with warmth ♥',
+        'Welcome back to where Maryam’s heart keeps your name',
+        'Every word here was written with only you in mind, Ammar',
+        'A quiet sanctuary of love, made solely for you ♥'
+      ];
+      const randomWelcome = greetings[Math.floor(Math.random() * greetings.length)];
+      const todayFormatted = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+      const dayIndex = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+      const quotes = appData.settings.dailyQuotes || DEFAULT_DATA.settings.dailyQuotes;
+      const dailyQuote = quotes[dayIndex % quotes.length];
+      const elapsed = getElapsedSince(appData.settings.startDate);
+
+      const rooms = [
+        { id: 'diary', title: 'My Daily Journal', sub: 'Daily thoughts & moments', icon: '📔' },
+        { id: 'letters', title: 'Letters to Ammar', sub: `${appData.letters.filter(l=>!l.isDraft).length} handwritten letters`, icon: '💌' },
+        { id: 'open-when', title: 'Open When…', sub: `${appData.openWhen.length} wax-sealed envelopes`, icon: '✉️' },
+        { id: 'memories', title: 'Our Memories', sub: 'Polaroid scrapbook album', icon: '📸' },
+        { id: 'love-list', title: 'What I Love About You', sub: `${appData.thingsILove.length} little reasons`, icon: '♥' },
+        { id: 'someday', title: 'Someday Together', sub: 'Dreams & future plans', icon: '✨' },
+        { id: 'songs', title: 'Our Songs', sub: 'Melodies tied to you', icon: '🎶' },
+        { id: 'little-things', title: 'Things That Remind Me of You', sub: 'Fleeting daily details', icon: '🌸' },
+        { id: 'future', title: 'Future Letters', sub: 'Locked time capsules', icon: '⏳' },
+        { id: 'calendar', title: 'Our Special Calendar', sub: 'Milestones & dates', icon: '📅' },
+        { id: 'past', title: 'A Note from the Past', sub: 'Nostalgic memory draw', icon: '🕰️' },
+        { id: 'everything', title: 'Everything I Wrote to You', sub: 'Complete love archive', icon: '📜' },
+      ];
+
+      root.innerHTML = `
+        <div class="page-enter space-y-8">
+          <!-- Editorial Hero Card -->
+          <section class="stationery-sheet rounded-[2rem] p-7 sm:p-12 text-center relative overflow-hidden">
+            <!-- Delicate Hand-Drawn Floral/Star Corner Ornaments -->
+            <svg class="absolute top-4 left-5 w-7 h-7 text-[#B91C1C]/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M12 2L14.2 8.8L21 11L14.2 13.2L12 20L9.8 13.2L3 11L9.8 8.8L12 2Z" />
+            </svg>
+            <svg class="absolute top-4 right-5 w-7 h-7 text-[#B91C1C]/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M12 2L14.2 8.8L21 11L14.2 13.2L12 20L9.8 13.2L3 11L9.8 8.8L12 2Z" />
+            </svg>
+            <div class="absolute bottom-4 left-6 text-[#B91C1C]/45 text-sm select-none">♥</div>
+            <div class="absolute bottom-4 right-6 text-[#B91C1C]/45 text-sm select-none">♥</div>
+
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFE7DB]/85 border border-[#E3D6C5] text-[#75645C] text-xs font-medium mb-5">
+              <span>${todayFormatted}</span>
+            </div>
+
+            <h2 class="font-serif font-bold text-3xl sm:text-5xl text-[#2C221E] tracking-tight mb-2">
+              Welcome to your little world, Ammar <span class="text-[#B91C1C]">♥</span>
+            </h2>
+            <p class="font-hand text-2xl sm:text-3xl text-[#A61C3C] mb-3">
+              Maryam made this place exclusively for you.
+            </p>
+            <p class="text-xs sm:text-sm text-[#75645C] mb-7">
+              ${randomWelcome}
+            </p>
+
+            <blockquote class="max-w-2xl mx-auto bg-[#F7F2EA]/85 rounded-2xl p-5 sm:p-6 border border-[#E3D6C5] font-serif italic text-lg sm:text-2xl text-[#2C221E] leading-relaxed">
+              “All the things I haven't said, all the memories I never want to forget, and all the love I wanted to keep in one place… this place is yours.”
+            </blockquote>
+          </section>
+
+          <!-- Day Counter & "A Little Thing I Want to Tell You Today" -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-[#FDFBF7] rounded-3xl p-6 sm:p-7 border border-[#E3D6C5] shadow-2xs flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs uppercase tracking-widest font-semibold text-[#A61C3C]">
+                  ${esc(appData.settings.counterLabel || 'Days Since Our Story Began')} ♥
+                </span>
+                ${canEdit() ? `
+                  <button onclick="navigateTo('studio')" class="text-xs text-[#75645C] hover:text-[#A61C3C] underline">Edit Date</button>
+                ` : ''}
+              </div>
+
+              <div class="text-center my-3">
+                <div class="font-serif font-bold text-5xl sm:text-6xl text-[#2C221E]">
+                  ${elapsed.days} <span class="text-2xl font-normal italic text-[#A61C3C]">days</span>
+                </div>
+                <p class="text-xs text-[#75645C] mt-2">
+                  ${elapsed.hours} hours & ${elapsed.minutes} minutes since ${formatDate(appData.settings.startDate)}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-[#E3D6C5]/70 text-center font-hand text-lg text-[#75645C]">
+                Every single day with you is my favorite chapter ♥
+              </div>
+            </div>
+
+            <div class="bg-[#EFE7DB]/55 rounded-3xl p-6 sm:p-7 border border-[#E3D6C5] shadow-2xs flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs uppercase tracking-widest font-semibold text-[#A61C3C]">
+                  A Little Thing I Want to Tell You Today
+                </span>
+                ${canEdit() ? `
+                  <button onclick="openQuickNoteModal()" class="p-1.5 rounded-full bg-[#FDFBF7] border border-[#E3D6C5] text-[#A61C3C]" title="Update today's note">
+                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                  </button>
+                ` : '<span class="text-[#B91C1C] text-sm">♥</span>'}
+              </div>
+
+              <p class="font-serif text-xl sm:text-2xl text-[#2C221E] leading-relaxed bg-[#FDFBF7] p-5 rounded-2xl border border-[#E3D6C5]">
+                “${esc(appData.settings.smallThingToday)}”
+              </p>
+
+              <div class="text-right font-hand text-xl text-[#A61C3C] mt-3">
+                — With all my love, Maryam ♥
+              </div>
+            </div>
+          </div>
+
+          <!-- Message of the Day & Daily Rotating Quote -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="stationery-sheet rounded-3xl p-6 flex items-start gap-4">
+              <div class="wax-seal shrink-0 mt-1">♥</div>
+              <div>
+                <h3 class="font-serif font-bold text-xl text-[#2C221E] mb-1">Message of the Day</h3>
+                <p class="text-sm text-[#2C221E]/85 leading-relaxed">${esc(appData.settings.messageOfTheDay)}</p>
+              </div>
+            </div>
+
+            <div class="bg-[#FDFBF7] rounded-3xl p-6 border border-[#E3D6C5] flex flex-col justify-center text-center">
+              <span class="text-[11px] uppercase tracking-widest text-[#75645C] font-semibold mb-2">Daily Love Quote</span>
+              <p class="font-serif italic text-xl text-[#2C221E] leading-relaxed">
+                “${esc(dailyQuote)}”
+              </p>
+            </div>
+          </div>
+
+          <!-- Explore Rooms Grid -->
+          <section>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-serif font-bold text-2xl text-[#2C221E]">Explore Your Little World</h3>
+              <span class="font-hand text-lg text-[#75645C]">tap any card to enter ♥</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
+              ${rooms.map(room => `
+                <button onclick="navigateTo('${room.id}'); popHearts(event)"
+                  class="group bg-[#FDFBF7] hover:bg-[#EFE7DB]/65 p-5 rounded-3xl border border-[#E3D6C5] hover:border-[#A61C3C]/40 shadow-2xs transition text-left flex flex-col justify-between">
+                  <div class="w-10 h-10 rounded-2xl bg-[#F7F2EA] border border-[#E3D6C5] flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition ${room.icon === '♥' ? 'text-[#B91C1C]' : ''}">
+                    ${room.icon}
+                  </div>
+                  <div>
+                    <div class="font-serif font-bold text-base sm:text-lg text-[#2C221E] group-hover:text-[#A61C3C] transition leading-snug">
+                      ${room.title}
+                    </div>
+                    <div class="text-xs text-[#75645C] mt-0.5">${room.sub}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function openQuickNoteModal() {
+      if (!canEdit()) return;
+      openModal(`
+        <div class="p-6 space-y-4">
+          <h3 class="font-serif font-bold text-2xl text-[#2C221E]">A Little Thing I Want to Tell You Today</h3>
+          <textarea id="quick-note-input" rows="4" class="w-full p-4 rounded-2xl border border-[#E3D6C5] bg-[#F7F2EA] text-sm">${esc(appData.settings.smallThingToday)}</textarea>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-xs font-semibold">Cancel</button>
+            <button onclick="saveQuickNote()" class="px-5 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">Save Note ♥</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveQuickNote() {
+      const val = document.getElementById('quick-note-input').value.trim();
+      if (val) {
+        appData.settings.smallThingToday = val;
+        saveData();
+        closeModal();
+        renderView();
+        showToast('Updated today’s little note for Ammar ♥');
+      }
+    }
+
+    // =========================================================
+    // 7. MY DAILY JOURNAL
+    // =========================================================
+    let diaryQuery = '';
+    let diaryTopic = 'All';
+
+    function viewDiary(root) {
+      const topics = ['All', 'Our Days', 'Feelings', 'Sweet Moments', 'Thoughts', 'Fleeting Memories'];
+      const entries = appData.diaries
+        .filter(d => diaryTopic === 'All' || d.topic === diaryTopic)
+        .filter(d => !diaryQuery || d.title.toLowerCase().includes(diaryQuery.toLowerCase()) || d.content.toLowerCase().includes(diaryQuery.toLowerCase()) || d.date.includes(diaryQuery))
+        .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      const activeDates = [...new Set(appData.diaries.map(d => d.date))];
+
+      root.innerHTML = `
+        <div class="page-enter space-y-6">
+          <div class="bg-[#FDFBF7] p-6 rounded-3xl border border-[#E3D6C5] flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif font-bold text-3xl text-[#2C221E]">📔 My Daily Journal</h2>
+              <p class="text-xs sm:text-sm text-[#75645C]">Maryam’s daily reflections and quiet moments written for Ammar</p>
+            </div>
+            ${canEdit() ? `
+              <button onclick="openDiaryModal()" class="px-5 py-2.5 rounded-full bg-[#A61C3C] text-white text-xs font-semibold shadow-xs flex items-center gap-2">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>New Journal Entry</span>
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="md:col-span-2 bg-[#FDFBF7] p-4 rounded-2xl border border-[#E3D6C5] space-y-3">
+              <div class="relative">
+                <input type="text" value="${esc(diaryQuery)}" oninput="diaryQuery=this.value; renderView()"
+                  placeholder="Search entries by keyword or date (e.g. 2026-11)..."
+                  class="w-full pl-9 pr-4 py-2 rounded-full border border-[#E3D6C5] bg-[#F7F2EA]/60 text-xs focus:outline-none focus:border-[#A61C3C]" />
+                <i data-lucide="search" class="w-3.5 h-3.5 text-[#75645C] absolute left-3.5 top-2.5"></i>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${topics.map(t => `
+                  <button onclick="diaryTopic='${t}'; renderView()"
+                    class="px-3 py-1 rounded-full text-xs font-medium transition ${diaryTopic === t ? 'bg-[#A61C3C] text-white' : 'bg-[#F7F2EA] text-[#2C221E] hover:bg-[#EFE7DB]'}">
+                    ${t}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="bg-[#EFE7DB]/50 p-4 rounded-2xl border border-[#E3D6C5]">
+              <div class="text-xs font-semibold text-[#75645C] mb-2">Days Written (${activeDates.length}):</div>
+              <div class="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto">
+                ${activeDates.map(dt => `
+                  <button onclick="diaryQuery='${dt}'; renderView()" class="px-2.5 py-1 rounded-full bg-[#FDFBF7] border border-[#E3D6C5] text-[11px] font-medium text-[#A61C3C] hover:bg-[#EFE7DB]">
+                    ${dt} ♥
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            ${entries.length === 0 ? `
+              <div class="text-center py-12 bg-[#FDFBF7] rounded-3xl border border-[#E3D6C5]">
+                <p class="text-sm text-[#75645C]">No journal entries match your search right now.</p>
+              </div>
+            ` : entries.map(d => `
+              <article class="lined-journal rounded-3xl p-6 sm:p-8 border border-[#E3D6C5] shadow-2xs">
+                <div class="flex flex-wrap items-start justify-between gap-2 mb-4 bg-[#FDFBF7]/95 p-3 rounded-2xl border border-[#E3D6C5]/60">
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl w-10 h-10 rounded-full bg-[#F7F2EA] border border-[#E3D6C5] flex items-center justify-center">${d.mood || '🌸'}</span>
+                    <div>
+                      <h3 class="font-serif font-bold text-xl text-[#2C221E]">${esc(d.title)}</h3>
+                      <div class="flex flex-wrap items-center gap-2 text-xs text-[#75645C]">
+                        <span>${formatDate(d.date)}</span>
+                        <span>• ${esc(d.time || '')}</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#EFE7DB] text-[#2C221E] font-medium">${esc(d.topic || 'Our Days')}</span>
+                      </div>
+                    </div>
+                  </div>
+                  ${canEdit() ? `
+                    <div class="flex items-center gap-1">
+                      <button onclick="openDiaryModal('${d.id}')" class="p-2 rounded-full hover:bg-[#EFE7DB] text-[#75645C]" title="Edit">
+                        <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                      <button onclick="deleteRecord('diaries', '${d.id}')" class="p-2 rounded-full hover:bg-red-50 text-red-700" title="Delete">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <p class="text-[#2C221E] whitespace-pre-line text-sm sm:text-base">${esc(d.content)}</p>
+
+                ${d.mediaUrl ? `
+                  <div class="mt-4">
+                    ${d.mediaType === 'video'
+                      ? `<video src="${d.mediaUrl}" controls class="max-h-72 rounded-2xl border border-[#E3D6C5]"></video>`
+                      : `<img src="${d.mediaUrl}" alt="Journal attachment" class="max-h-72 rounded-2xl border border-[#E3D6C5] shadow-xs object-cover" />`
+                    }
+                  </div>
+                ` : ''}
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openDiaryModal(id = null) {
+      if (!canEdit()) return;
+      const item = id ? appData.diaries.find(d => d.id === id) : null;
+      const autosaved = !item ? localStorage.getItem('maryam_diary_autosave') : '';
+      const moods = ['🥰', '😊', '☕', '🌸', '🥺', '✨', '♥', '🌙', '🕊️'];
+      const now = new Date();
+
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif font-bold text-2xl text-[#2C221E]">${item ? 'Edit Journal Entry' : 'New Journal Entry'}</h3>
+            <span class="text-[11px] bg-[#EFE7DB] text-[#75645C] px-3 py-1 rounded-full">Auto-save enabled</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Entry Title</label>
+              <input type="text" id="d-title" value="${item ? esc(item.title) : ''}" placeholder="A quiet thought..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] bg-[#F7F2EA]/50 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Topic</label>
+              <select id="d-topic" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] bg-[#FDFBF7] text-sm">
+                ${['Our Days', 'Feelings', 'Sweet Moments', 'Thoughts', 'Fleeting Memories'].map(t => `<option value="${t}" ${item && item.topic === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Date</label>
+              <input type="date" id="d-date" value="${item ? item.date : now.toISOString().split('T')[0]}" class="w-full p-2 rounded-xl border border-[#E3D6C5] text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Time</label>
+              <input type="text" id="d-time" value="${item ? esc(item.time) : now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}" class="w-full p-2 rounded-xl border border-[#E3D6C5] text-xs" />
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <label class="block text-xs font-semibold mb-1">Mood</label>
+              <div class="flex flex-wrap gap-1">
+                ${moods.map(m => `
+                  <button type="button" onclick="document.getElementById('d-mood').value='${m}'; document.querySelectorAll('.d-mood-opt').forEach(b=>b.classList.remove('ring-2','ring-[#A61C3C]')); this.classList.add('ring-2','ring-[#A61C3C]')"
+                    class="d-mood-opt p-1 rounded-lg bg-[#EFE7DB] text-sm ${(item ? item.mood : '🥰') === m ? 'ring-2 ring-[#A61C3C]' : ''}">${m}</button>
+                `).join('')}
+                <input type="hidden" id="d-mood" value="${item ? item.mood : '🥰'}" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1">Your Thoughts</label>
+            <textarea id="d-content" rows="6" oninput="localStorage.setItem('maryam_diary_autosave', this.value)"
+              placeholder="Write everything you want Ammar to know about today..."
+              class="w-full p-4 rounded-2xl border border-[#E3D6C5] lined-journal text-sm">${item ? esc(item.content) : esc(autosaved || '')}</textarea>
+          </div>
+
+          <div class="bg-[#F7F2EA] p-3 rounded-2xl border border-[#E3D6C5] space-y-2">
+            <label class="block text-xs font-semibold">Attach Photo or Video (Optional)</label>
+            <input type="file" accept="image/*" onchange="processImageUpload(this, (url)=>{ document.getElementById('d-media').value=url; document.getElementById('d-media-type').value='image'; showToast('Photo attached ♥'); })" class="text-xs block" />
+            <div class="flex gap-2">
+              <input type="text" id="d-media" value="${item ? esc(item.mediaUrl || '') : ''}" placeholder="Or paste image/video URL..." class="flex-1 p-2 rounded-xl border border-[#E3D6C5] bg-white text-xs" />
+              <select id="d-media-type" class="p-2 rounded-xl border border-[#E3D6C5] bg-white text-xs">
+                <option value="image" ${!item || item.mediaType === 'image' ? 'selected' : ''}>Image</option>
+                <option value="video" ${item && item.mediaType === 'video' ? 'selected' : ''}>Video</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-xs font-semibold">Cancel</button>
+            <button onclick="saveDiary('${id || ''}')" class="px-6 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">Save Entry ♥</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveDiary(id) {
+      const title = document.getElementById('d-title').value.trim() || 'Untitled Entry';
+      const content = document.getElementById('d-content').value.trim();
+      if (!content) { showToast('Please write something first ♥'); return; }
+
+      const record = {
+        id: id || 'diary_' + Date.now(),
+        title,
+        topic: document.getElementById('d-topic').value,
+        date: document.getElementById('d-date').value,
+        time: document.getElementById('d-time').value,
+        mood: document.getElementById('d-mood').value,
+        content,
+        mediaUrl: document.getElementById('d-media').value.trim(),
+        mediaType: document.getElementById('d-media-type').value
+      };
+
+      if (id) {
+        const idx = appData.diaries.findIndex(d => d.id === id);
+        if (idx !== -1) appData.diaries[idx] = record;
+      } else {
+        appData.diaries.unshift(record);
+        localStorage.removeItem('maryam_diary_autosave');
+      }
+      saveData();
+      closeModal();
+      renderView();
+      showToast('Journal entry saved ♥');
+    }
+
+    // =========================================================
+    // 8. LETTERS TO AMMAR
+    // =========================================================
+    let letterFilter = 'All';
+    let letterSearch = '';
+    let viewDrafts = false;
+
+    function viewLetters(root) {
+      const cats = ['All', ...LETTER_CATEGORIES];
+      const list = appData.letters
+        .filter(l => (canEdit() && viewDrafts) ? l.isDraft : !l.isDraft)
+        .filter(l => letterFilter === 'All' || l.category === letterFilter)
+        .filter(l => !letterSearch || l.title.toLowerCase().includes(letterSearch.toLowerCase()) || l.content.toLowerCase().includes(letterSearch.toLowerCase()))
+        .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      root.innerHTML = `
+        <div class="page-enter space-y-6">
+          <div class="bg-[#FDFBF7] p-6 rounded-3xl border border-[#E3D6C5] flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif font-bold text-3xl text-[#2C221E]">💌 Letters to Ammar</h2>
+              <p class="text-xs sm:text-sm text-[#75645C]">Handwritten-style paper letters sealed with crimson wax</p>
+            </div>
+            ${canEdit() ? `
+              <div class="flex items-center gap-2">
+                <button onclick="viewDrafts = !viewDrafts; renderView()" class="px-4 py-2 rounded-full border border-[#E3D6C5] text-xs font-semibold ${viewDrafts ? 'bg-[#EFE7DB] text-[#A61C3C]' : 'bg-[#FDFBF7] text-[#75645C]'}">
+                  Drafts (${appData.letters.filter(l=>l.isDraft).length})
+                </button>
+                <button onclick="openLetterModal()" class="px-5 py-2.5 rounded-full bg-[#A61C3C] text-white text-xs font-semibold shadow-xs flex items-center gap-1.5">
+                  <i data-lucide="feather" class="w-3.5 h-3.5"></i>
+                  <span>Write New Letter</span>
+                </button>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="bg-[#FDFBF7] p-4 rounded-2xl border border-[#E3D6C5] space-y-3">
+            <div class="relative">
+              <input type="text" value="${esc(letterSearch)}" oninput="letterSearch=this.value; renderView()"
+                placeholder="Search letters by title or words..."
+                class="w-full pl-9 pr-4 py-2 rounded-full border border-[#E3D6C5] bg-[#F7F2EA]/60 text-xs focus:outline-none focus:border-[#A61C3C]" />
+              <i data-lucide="search" class="w-3.5 h-3.5 text-[#75645C] absolute left-3.5 top-2.5"></i>
+            </div>
+            <div class="flex gap-1.5 overflow-x-auto pb-1">
+              ${cats.map(c => `
+                <button onclick="letterFilter='${c}'; renderView()"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${letterFilter === c ? 'bg-[#A61C3C] text-white' : 'bg-[#F7F2EA] text-[#2C221E] hover:bg-[#EFE7DB]'}">
+                  ${c}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${list.length === 0 ? `
+              <div class="col-span-full text-center py-12 bg-[#FDFBF7] rounded-3xl border border-[#E3D6C5]">
+                <p class="text-sm text-[#75645C]">No letters in this category yet.</p>
+              </div>
+            ` : list.map(l => `
+              <div class="envelope-item style-${l.envelopeStyle || 'linen'} p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-4 pt-3">
+                    <span class="px-3 py-1 rounded-full bg-[#FDFBF7] border border-[#E3D6C5] text-[#A61C3C] text-[11px] font-semibold">
+                      ${esc(l.category)}
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                      <button onclick="toggleFavoriteLetter('${l.id}')" class="p-1.5 rounded-full bg-[#FDFBF7] border border-[#E3D6C5] text-[#B91C1C]" title="Favorite">
+                        <i data-lucide="heart" class="w-3.5 h-3.5 ${l.isFavorite ? 'fill-current' : ''}"></i>
+                      </button>
+                      ${l.isShareable ? `
+                        <button onclick="copyShareableLetter('${l.id}')" class="p-1.5 rounded-full bg-[#FDFBF7] border border-[#E3D6C5] text-[#75645C] hover:text-[#A61C3C]" title="Share letter">
+                          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                      ` : ''}
+                    </div>
+                  </div>
+
+                  <h3 class="font-serif font-bold text-2xl text-[#2C221E] mb-1">${esc(l.title)}</h3>
+                  <p class="text-xs text-[#75645C] mb-3">${formatDate(l.date)}</p>
+                  <p class="text-sm text-[#2C221E]/80 line-clamp-3 leading-relaxed mb-5">
+                    ${esc(l.content)}
+                  </p>
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-[#E3D6C5]">
+                  <button onclick="readLetter('${l.id}'); popHearts(event)"
+                    class="px-5 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold shadow-2xs hover:bg-[#B91C1C] transition flex items-center gap-2">
+                    <span>Unseal & Read</span>
+                    <span>♥</span>
+                  </button>
+
+                  ${canEdit() ? `
+                    <div class="flex items-center gap-1">
+                      <button onclick="openLetterModal('${l.id}')" class="p-2 rounded-full hover:bg-[#FDFBF7] text-[#75645C]"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
+                      <button onclick="deleteRecord('letters', '${l.id}')" class="p-2 rounded-full hover:bg-red-50 text-red-700"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  ` : '<span class="font-hand text-base text-[#75645C]">from Maryam</span>'}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function readLetter(id) {
+      const l = appData.letters.find(item => item.id === id);
+      if (!l) return;
+      playEnvelopeChime();
+      openModal(`
+        <div class="stationery-sheet p-6 sm:p-10 relative">
+          <button onclick="closeModal()" class="absolute top-5 right-5 p-2 rounded-full bg-[#F7F2EA] border border-[#E3D6C5] text-[#75645C]">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+
+          <div class="flex items-center gap-3.5 mb-6">
+            <div class="wax-seal">♥</div>
+            <div>
+              <span class="text-[11px] uppercase tracking-wider font-semibold text-[#A61C3C]">${esc(l.category)}</span>
+              <h3 class="font-serif font-bold text-2xl sm:text-3xl text-[#2C221E]">${esc(l.title)}</h3>
+              <p class="text-xs text-[#75645C]">${formatDate(l.date)}</p>
+            </div>
+          </div>
+
+          <div class="lined-journal p-6 rounded-2xl border border-[#E3D6C5] font-serif text-xl sm:text-2xl text-[#2C221E] whitespace-pre-line leading-loose">
+            ${esc(l.content)}
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="toggleFavoriteLetter('${l.id}'); readLetter('${l.id}')" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-[#A61C3C] text-xs font-semibold">
+              ${l.isFavorite ? '♥ Saved in Favorites' : '♡ Save to Favorites'}
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="printSinglePDF('${esc(l.title)}', '${l.date}', \`${esc(l.content)}\`)" class="px-4 py-2 rounded-full border border-[#E3D6C5] text-xs font-semibold">
+                Save as PDF
+              </button>
+              <button onclick="closeModal()" class="px-5 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">
+                Fold Letter ♥
+              </button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function openLetterModal(id = null) {
+      if (!canEdit()) return;
+      const item = id ? appData.letters.find(l => l.id === id) : null;
+      openModal(`
+        <div class="p-6 space-y-4">
+          <h3 class="font-serif font-bold text-2xl text-[#2C221E]">${item ? 'Edit Letter' : 'Write a Paper Letter to Ammar'}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Letter Title</label>
+              <input type="text" id="l-title" value="${item ? esc(item.title) : ''}" placeholder="To Ammar..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Category</label>
+              <select id="l-cat" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] bg-white text-sm">
+                ${LETTER_CATEGORIES.map(c => `<option value="${c}" ${item && item.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Date</label>
+              <input type="date" id="l-date" value="${item ? item.date : new Date().toISOString().split('T')[0]}" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Envelope Paper</label>
+              <select id="l-env" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] bg-white text-sm">
+                <option value="linen" ${!item || item.envelopeStyle === 'linen' ? 'selected' : ''}>Warm Linen & Crimson Wax</option>
+                <option value="cherry" ${item && item.envelopeStyle === 'cherry' ? 'selected' : ''}>Vintage Cherry Seal</option>
+                <option value="kraft" ${item && item.envelopeStyle === 'kraft' ? 'selected' : ''}>Almond Stationery</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Letter Body</label>
+            <textarea id="l-content" rows="7" placeholder="Pour your heart onto the paper..." class="w-full p-4 rounded-2xl border border-[#E3D6C5] lined-journal font-serif text-lg">${item ? esc(item.content) : ''}</textarea>
+          </div>
+          <div class="flex flex-wrap gap-4 text-xs font-medium">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="l-share" ${item && item.isShareable ? 'checked' : ''} class="accent-[#A61C3C]" />
+              <span>Allow sharing button</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="l-draft" ${item && item.isDraft ? 'checked' : ''} class="accent-[#A61C3C]" />
+              <span>Save as private draft</span>
+            </label>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-xs font-semibold">Cancel</button>
+            <button onclick="saveLetter('${id || ''}')" class="px-6 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">Seal Envelope ♥</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveLetter(id) {
+      const title = document.getElementById('l-title').value.trim() || 'A Letter to Ammar';
+      const content = document.getElementById('l-content').value.trim();
+      if (!content) { showToast('Please write your letter first ♥'); return; }
+      const entry = {
+        id: id || 'let_' + Date.now(),
+        title,
+        category: document.getElementById('l-cat').value,
+        date: document.getElementById('l-date').value,
+        envelopeStyle: document.getElementById('l-env').value,
+        content,
+        isFavorite: id ? (appData.letters.find(x => x.id === id)?.isFavorite || false) : false,
+        isShareable: document.getElementById('l-share').checked,
+        isDraft: document.getElementById('l-draft').checked
+      };
+      if (id) {
+        const idx = appData.letters.findIndex(x => x.id === id);
+        if (idx !== -1) appData.letters[idx] = entry;
+      } else {
+        appData.letters.unshift(entry);
+      }
+      saveData();
+      closeModal();
+      renderView();
+      showToast(entry.isDraft ? 'Draft saved privately' : 'Letter sealed and synced ♥');
+    }
+
+    function toggleFavoriteLetter(id) {
+      const l = appData.letters.find(x => x.id === id);
+      if (l) {
+        l.isFavorite = !l.isFavorite;
+        saveData();
+        renderView();
+        showToast(l.isFavorite ? 'Added to favorites ♥' : 'Removed from favorites');
+      }
+    }
+
+    function copyShareableLetter(id) {
+      const l = appData.letters.find(x => x.id === id);
+      if (!l) return;
+      const text = `💌 ${l.title}\n\n${l.content}\n\n— From My Little World for Ammar ♥`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+        showToast('Letter copied for sharing ♥');
+      }
+    }
+
+    // =========================================================
+    // 9. OPEN WHEN ENVELOPES
+    // =========================================================
+    function viewOpenWhen(root) {
+      root.innerHTML = `
+        <div class="page-enter space-y-6">
+          <div class="bg-[#FDFBF7] p-6 rounded-3xl border border-[#E3D6C5] flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif font-bold text-3xl text-[#2C221E]">✉️ Open When…</h2>
+              <p class="text-xs sm:text-sm text-[#75645C]">Break the crimson wax seal on whichever envelope matches your moment</p>
+            </div>
+            ${canEdit() ? `
+              <button onclick="openNewEnvelopeModal()" class="px-5 py-2.5 rounded-full bg-[#A61C3C] text-white text-xs font-semibold shadow-xs">
+                + Add New Envelope
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${appData.openWhen.map(env => {
+              const locked = env.unlockDate && new Date(env.unlockDate) > new Date();
+              return `
+                <div onclick="unsealOpenWhen('${env.id}', event)"
+                  class="envelope-item p-6 cursor-pointer text-center flex flex-col items-center justify-between min-h-[215px] group">
+                  <div class="w-full flex justify-between items-center pt-2">
+                    <span class="text-[11px] font-medium text-[#75645C]">${locked ? `Locked until ${env.unlockDate}` : 'Sealed Envelope'}</span>
+                    ${canEdit() ? `
+                      <button onclick="event.stopPropagation(); deleteRecord('openWhen', '${env.id}')" class="text-red-700 p-1 hover:bg-red-50 rounded-full">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    ` : ''}
+                  </div>
+
+                  <div class="my-3 flex flex-col items-center">
+                    <div class="wax-seal mb-3 group-hover:scale-110 transition text-base">${env.icon || '♥'}</div>
+                    <h3 class="font-serif font-bold text-xl text-[#2C221E] group-hover:text-[#A61C3C] transition">
+                      ${esc(env.condition)}
+                    </h3>
+                  </div>
+
+                  <span class="text-xs font-semibold text-[#A61C3C] bg-[#FDFBF7] px-4 py-1.5 rounded-full border border-[#E3D6C5]">
+                    ${locked ? 'Opens on scheduled date ⏳' : 'Tap to Break Seal ♥'}
+                  </span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function unsealOpenWhen(id, event) {
+      const env = appData.openWhen.find(e => e.id === id);
+      if (!env) return;
+      if (env.unlockDate && new Date(env.unlockDate) > new Date()) {
+        showToast(`This envelope stays sealed until ${formatDate(env.unlockDate)} ⏳`);
+        return;
+      }
+      playEnvelopeChime();
+      popHearts(event);
+      openModal(`
+        <div class="stationery-sheet p-7 sm:p-10 text-center relative">
+          <div class="wax-seal mx-auto mb-4 text-lg">${env.icon || '♥'}</div>
+          <h3 class="font-serif font-bold text-2xl sm:text-3xl text-[#A61C3C] mb-4">${esc(env.condition)}</h3>
+          <div class="bg-[#FDFBF7] p-6 rounded-2xl border border-[#E3D6C5] font-serif text-xl sm:text-2xl text-[#2C221E] leading-relaxed whitespace-pre-line text-left">
+            ${esc(env.content)}
+          </div>
+          <div class="mt-6">
+            <button onclick="closeModal()" class="px-6 py-2.5 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">
+              Close Envelope ♥
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openNewEnvelopeModal() {
+      if (!canEdit()) return;
+      openModal(`
+        <div class="p-6 space-y-4">
+          <h3 class="font-serif font-bold text-2xl text-[#2C221E]">Create "Open When…" Envelope</h3>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Envelope Prompt</label>
+            <input type="text" id="ow-cond" placeholder="Open when you need a reminder of us..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Wax Seal Symbol</label>
+              <input type="text" id="ow-icon" value="♥" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-center" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Optional Unlock Date</label>
+              <input type="date" id="ow-date" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Letter Inside</label>
+            <textarea id="ow-text" rows="5" class="w-full p-3 rounded-2xl border border-[#E3D6C5] font-serif text-lg"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-xs font-semibold">Cancel</button>
+            <button onclick="saveNewEnvelope()" class="px-6 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">Seal Envelope ♥</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveNewEnvelope() {
+      const condition = document.getElementById('ow-cond').value.trim();
+      const content = document.getElementById('ow-text').value.trim();
+      if (!condition || !content) return;
+      appData.openWhen.push({
+        id: 'ow_' + Date.now(),
+        condition,
+        icon: document.getElementById('ow-icon').value || '♥',
+        unlockDate: document.getElementById('ow-date').value || '',
+        content
+      });
+      saveData();
+      closeModal();
+      renderView();
+      showToast('Sealed envelope added ♥');
+    }
+
+    // =========================================================
+    // 10. OUR MEMORIES (POLAROID SCRAPBOOK ALBUM)
+    // =========================================================
+    let memoryCat = 'All';
+
+    function viewMemories(root) {
+      const list = appData.memories
+        .filter(m => memoryCat === 'All' || m.category === memoryCat)
+        .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      root.innerHTML = `
+        <div class="page-enter space-y-6">
+          <div class="bg-[#FDFBF7] p-6 rounded-3xl border border-[#E3D6C5] flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif font-bold text-3xl text-[#2C221E]">📸 Our Memories</h2>
+              <p class="text-xs sm:text-sm text-[#75645C]">Taped Polaroids and keepsakes from the moments I never want to lose</p>
+            </div>
+            ${canEdit() ? `
+              <button onclick="openMemoryModal()" class="px-5 py-2.5 rounded-full bg-[#A61C3C] text-white text-xs font-semibold shadow-xs">
+                + Add Polaroid Memory
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto pb-1">
+            ${MEMORY_CATEGORIES.map(c => `
+              <button onclick="memoryCat='${c}'; renderView()"
+                class="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition ${memoryCat === c ? 'bg-[#A61C3C] text-white' : 'bg-[#FDFBF7] border border-[#E3D6C5] text-[#2C221E] hover:bg-[#EFE7DB]'}">
+                ${c}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 pt-3">
+            ${list.map((m, i) => {
+              const rot = m.rotation || (i % 2 === 0 ? '-1.5deg' : '1.5deg');
+              return `
+                <div onclick="inspectMemory('${m.id}')" class="polaroid-frame rounded-2xl relative cursor-pointer" style="transform: rotate(${rot});">
+                  <div class="linen-tape"></div>
+
+                  <div class="aspect-4/3 rounded-xl overflow-hidden bg-gradient-to-br from-[#EFE7DB] to-[#F7F2EA] mb-3 flex items-center justify-center relative border border-[#E3D6C5]">
+                    ${m.imageUrl
+                      ? `<img src="${m.imageUrl}" alt="${esc(m.title)}" class="w-full h-full object-cover" />`
+                      : `<div class="text-center p-4">
+                           <span class="text-[#B91C1C] text-2xl block mb-1">♥</span>
+                           <span class="font-hand text-xl text-[#75645C]">${esc(m.category)}</span>
+                         </div>`
+                    }
+                    <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-[#FDFBF7]/90 border border-[#E3D6C5] text-[10px] font-semibold text-[#A61C3C]">
+                      ${esc(m.category)}
+                    </span>
+                  </div>
+
+                  <div class="px-1">
+                    <div class="flex items-center justify-between text-[11px] text-[#75645C] mb-1">
+                      <span>${formatDate(m.date)}</span>
+                      ${canEdit() ? `
+                        <div class="flex gap-1" onclick="event.stopPropagation()">
+                          <button onclick="openMemoryModal('${m.id}')" class="p-1 hover:text-[#A61C3C]"><i data-lucide="edit-2" class="w-3.5 h-3.5"></i></button>
+                          <button onclick="deleteRecord('memories', '${m.id}')" class="p-1 text-red-700"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                        </div>
+                      ` : ''}
+                    </div>
+                    <h3 class="font-serif font-bold text-xl text-[#2C221E]">${esc(m.title)}</h3>
+                    <p class="font-hand text-lg text-[#75645C] line-clamp-2 mt-0.5 leading-snug">${esc(m.description)}</p>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function inspectMemory(id) {
+      const m = appData.memories.find(x => x.id === id);
+      if (!m) return;
+      openModal(`
+        <div class="p-6 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#A61C3C] bg-[#EFE7DB] px-3 py-1 rounded-full">${esc(m.category)}</span>
+            <button onclick="closeModal()" class="p-1.5 rounded-full bg-[#F7F2EA]"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          ${m.imageUrl ? `<img src="${m.imageUrl}" class="w-full max-h-80 object-cover rounded-2xl border border-[#E3D6C5]" />` : ''}
+          <div>
+            <h3 class="font-serif font-bold text-2xl sm:text-3xl text-[#2C221E]">${esc(m.title)}</h3>
+            <p class="text-xs text-[#75645C] mt-0.5">${formatDate(m.date)} ${m.location ? `• ${esc(m.location)}` : ''}</p>
+          </div>
+          <p class="font-serif text-lg text-[#2C221E] leading-relaxed bg-[#F7F2EA] p-4 rounded-2xl border border-[#E3D6C5]">
+            ${esc(m.description)}
+          </p>
+          <div class="flex justify-end gap-2">
+            ${m.imageUrl ? `<a href="${m.imageUrl}" download="${esc(m.title)}.jpg" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-xs font-semibold">Download Photo</a>` : ''}
+            <button onclick="closeModal()" class="px-5 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">Close ♥</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openMemoryModal(id = null) {
+      if (!canEdit()) return;
+      const item = id ? appData.memories.find(m => m.id === id) : null;
+      openModal(`
+        <div class="p-6 space-y-4">
+          <h3 class="font-serif font-bold text-2xl text-[#2C221E]">${item ? 'Edit Memory' : 'Add Polaroid Memory'}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Memory Title</label>
+              <input type="text" id="m-title" value="${item ? esc(item.title) : ''}" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Category</label>
+              <select id="m-cat" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] bg-white text-sm">
+                ${MEMORY_CATEGORIES.filter(c => c !== 'All').map(c => `<option value="${c}" ${item && item.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Date</label>
+              <input type="date" id="m-date" value="${item ? item.date : new Date().toISOString().split('T')[0]}" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Place / Note</label>
+              <input type="text" id="m-loc" value="${item ? esc(item.location || '') : ''}" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Story Behind This Memory</label>
+            <textarea id="m-desc" rows="4" class="w-full p-3 rounded-2xl border border-[#E3D6C5] text-sm">${item ? esc(item.description) : ''}</textarea>
+          </div>
+          <div class="bg-[#F7F2EA] p-3 rounded-2xl border border-[#E3D6C5] space-y-2">
+            <label class="block text-xs font-semibold">Upload Photo</label>
+            <input type="file" accept="image/*" onchange="processImageUpload(this, (url)=>{ document.getElementById('m-img').value=url; showToast('Photo ready 📸'); })" class="text-xs block" />
+            <input type="text" id="m-img" value="${item ? esc(item.imageUrl || '') : ''}" placeholder="Or paste photo URL..." class="w-full p-2 rounded-xl border border-[#E3D6C5] bg-white text-xs" />
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-xs font-semibold">Cancel</button>
+            <button onclick="saveMemory('${id || ''}')" class="px-6 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">Save Polaroid ♥</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveMemory(id) {
+      const title = document.getElementById('m-title').value.trim();
+      const description = document.getElementById('m-desc').value.trim();
+      if (!title || !description) return;
+      const record = {
+        id: id || 'mem_' + Date.now(),
+        title,
+        category: document.getElementById('m-cat').value,
+        date: document.getElementById('m-date').value,
+        location: document.getElementById('m-loc').value.trim(),
+        description,
+        imageUrl: document.getElementById('m-img').value.trim(),
+        rotation: (Math.random() > 0.5 ? '' : '-') + (1 + Math.random()).toFixed(1) + 'deg'
+      };
+      if (id) {
+        const idx = appData.memories.findIndex(x => x.id === id);
+        if (idx !== -1) appData.memories[idx] = record;
+      } else {
+        appData.memories.unshift(record);
+      }
+      saveData();
+      closeModal();
+      renderView();
+      showToast('Memory pinned to album ♥');
+    }
+
+    // =========================================================
+    // 11. DO YOU KNOW WHAT I LOVE ABOUT YOU? ♥
+    // =========================================================
+    function viewLoveList(root) {
+      root.innerHTML = `
+        <div class="page-enter space-y-6">
+          <div class="stationery-sheet p-6 sm:p-8 rounded-3xl flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif font-bold text-3xl text-[#2C221E]">Do You Know What I Love About You? <span class="text-[#B91C1C]">♥</span></h2>
+              <p class="text-xs sm:text-sm text-[#75645C] mt-1">An endless collection of little traits, habits, and reasons my heart chooses you</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="drawRandomLoveNote()" class="px-4 py-2.5 rounded-full bg-[#FDFBF7] border border-[#E3D6C5] text-[#A61C3C] text-xs font-semibold hover:bg-[#EFE7DB]">
+                Draw a Random Reason ♥
+              </button>
+              ${canEdit() ? `
+                <button onclick="openLoveNoteModal()" class="px-5 py-2.5 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">
+                  + Add Reason
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${appData.thingsILove.map((item, idx) => `
+              <div class="bg-[#FDFBF7] p-5 rounded-3xl border border-[#E3D6C5] shadow-2xs flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-8 h-8 rounded-full bg-[#F7F2EA] border border-[#E3D6C5] text-[#B91C1C] flex items-center justify-center text-sm">♥</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#EFE7DB] text-[#75645C]">${esc(item.tag || 'About You')}</span>
+                    ${canEdit() ? `
+                      <button onclick="deleteRecord('thingsILove', '${item.id}')" class="text-red-700 p-1"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                    ` : ''}
+                  </div>
+                </div>
+                <p class="font-serif text-xl text-[#2C221E] leading-relaxed">${esc(item.text)}</p>
+                <div class="mt-3 text-right font-hand text-base text-[#A61C3C]">#${idx + 1}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function drawRandomLoveNote() {
+      if (!appData.thingsILove.length) return;
+      const pick = appData.thingsILove[Math.floor(Math.random() * appData.thingsILove.length)];
+      playEnvelopeChime();
+      openModal(`
+        <div class="stationery-sheet p-8 text-center">
+          <div class="text-[#B91C1C] text-3xl mb-3">♥</div>
+          <h3 class="font-serif font-bold text-xl text-[#A61C3C] mb-3">One Thing I Adore About You</h3>
+          <p class="font-serif italic text-2xl sm:text-3xl text-[#2C221E] leading-relaxed mb-6">“${esc(pick.text)}”</p>
+          <button onclick="closeModal()" class="px-6 py-2.5 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">Keep in Heart ♥</button>
+        </div>
+      `);
+    }
+
+    function openLoveNoteModal() {
+      if (!canEdit()) return;
+      openModal(`
+        <div class="p-6 space-y-4">
+          <h3 class="font-serif font-bold text-2xl text-[#2C221E]">Add Something I Love About Ammar</h3>
+          <textarea id="love-txt" rows="3" placeholder="I love the way you..." class="w-full p-3 rounded-2xl border border-[#E3D6C5] text-sm"></textarea>
+          <input type="text" id="love-tag" value="Little Details" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-xs font-semibold">Cancel</button>
+            <button onclick="saveLoveNote()" class="px-6 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">Save ♥</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveLoveNote() {
+      const text = document.getElementById('love-txt').value.trim();
+      if (!text) return;
+      appData.thingsILove.unshift({
+        id: 'love_' + Date.now(),
+        text,
+        tag: document.getElementById('love-tag').value.trim() || 'About You'
+      });
+      saveData();
+      closeModal();
+      renderView();
+      showToast('Added to What I Love About You ♥');
+    }
+
+    // =========================================================
+    // 12. SOMEDAY TOGETHER
+    // =========================================================
+    function viewSomeday(root) {
+      const badges = {
+        not_yet: { label: 'Dreaming', cls: 'bg-[#EFE7DB] text-[#75645C]' },
+        planning: { label: 'Planning ✨', cls: 'bg-[#A61C3C]/10 text-[#A61C3C]' },
+        achieved: { label: 'Came True ♥', cls: 'bg-emerald-900/10 text-emerald-900' }
+      };
+
+      root.innerHTML = `
+        <div class="page-enter space-y-6">
+          <div class="bg-[#FDFBF7] p-6 rounded-3xl border border-[#E3D6C5] flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif font-bold text-3xl text-[#2C221E]">✨ Someday Together</h2>
+              <p class="text-xs sm:text-sm text-[#75645C]">Places we will walk, mornings we will share, and dreams waiting for us</p>
+            </div>
+            ${canEdit() ? `
+              <button onclick="openSomedayModal()" class="px-5 py-2.5 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">
+                + Add Dream
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${appData.somedayList.map(w => {
+              const b = badges[w.status] || badges.not_yet;
+              return `
+                <div class="bg-[#FDFBF7] p-5 rounded-3xl border border-[#E3D6C5] shadow-2xs flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="px-3 py-1 rounded-full text-[11px] font-semibold ${b.cls}">${b.label}</span>
+                      ${canEdit() ? `
+                        <button onclick="deleteRecord('somedayList', '${w.id}')" class="text-red-700 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      ` : ''}
+                    </div>
+                    <h3 class="font-serif font-bold text-xl text-[#2C221E] ${w.status === 'achieved' ? 'line-through decoration-[#A61C3C]/45' : ''}">
+                      ${esc(w.title)}
+                    </h3>
+                    ${w.note ? `<p class="text-xs text-[#75645C] mt-1">${esc(w.note)}</p>` : ''}
+                  </div>
+
+                  ${canEdit() ? `
+                    <div class="flex flex-wrap items-center gap-1.5 pt-3 border-t border-[#E3D6C5]/70">
+                      <button onclick="setWishStatus('${w.id}', 'not_yet')" class="px-2.5 py-1 rounded-full text-[11px] font-medium ${w.status === 'not_yet' ? 'bg-[#75645C] text-white' : 'bg-[#F7F2EA]'}">Dreaming</button>
+                      <button onclick="setWishStatus('${w.id}', 'planning')" class="px-2.5 py-1 rounded-full text-[11px] font-medium ${w.status === 'planning' ? 'bg-[#A61C3C] text-white' : 'bg-[#F7F2EA]'}">Planning</button>
+                      <button onclick="setWishStatus('${w.id}', 'achieved', event)" class="px-2.5 py-1 rounded-full text-[11px] font-medium ${w.status === 'achieved' ? 'bg-emerald-800 text-white' : 'bg-[#F7F2EA]'}">Came True ♥</button>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setWishStatus(id, status, ev) {
+      if (!canEdit()) return;
+      const w = appData.somedayList.find(x => x.id === id);
+      if (w) {
+        w.status = status;
+        saveData();
+        renderView();
+        if (status === 'achieved') {
+          playEnvelopeChime();
+          popHearts(ev);
+          showToast('Another dream came true together ♥');
+        }
+      }
+    }
+
+    function openSomedayModal() {
+      if (!canEdit()) return;
+      openModal(`
+        <div class="p-6 space-y-4">
+          <h3 class="font-serif font-bold text-2xl text-[#2C221E]">Add a Dream to "Someday Together"</h3>
+          <input type="text" id="w-title" placeholder="Walk together in Najaf..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+          <input type="text" id="w-note" placeholder="A sweet detail..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+          <select id="w-status" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] bg-white text-sm">
+            <option value="not_yet">Dreaming</option>
+            <option value="planning">Planning</option>
+            <option value="achieved">Came True ♥</option>
+          </select>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-xs font-semibold">Cancel</button>
+            <button onclick="saveSomeday()" class="px-6 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">Add Dream ✨</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveSomeday() {
+      const title = document.getElementById('w-title').value.trim();
+      if (!title) return;
+      appData.somedayList.unshift({
+        id: 'wish_' + Date.now(),
+        title,
+        note: document.getElementById('w-note').value.trim(),
+        status: document.getElementById('w-status').value
+      });
+      saveData();
+      closeModal();
+      renderView();
+      showToast('Added to our future plans ♥');
+    }
+
+    // =========================================================
+    // 13. OUR SONGS
+    // =========================================================
+    function viewSongs(root) {
+      root.innerHTML = `
+        <div class="page-enter space-y-6">
+          <div class="bg-[#FDFBF7] p-6 rounded-3xl border border-[#E3D6C5] flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif font-bold text-3xl text-[#2C221E]">🎶 Our Songs</h2>
+              <p class="text-xs sm:text-sm text-[#75645C]">Melodies that carry your name and the memories we share</p>
+            </div>
+            ${canEdit() ? `
+              <button onclick="openSongModal()" class="px-5 py-2.5 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">
+                + Add Song
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${appData.songs.map(s => {
+              const spinning = activeSongId === s.id;
+              return `
+                <div class="stationery-sheet rounded-3xl p-6 flex flex-col justify-between">
+                  <div class="flex items-center gap-4 mb-5">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-[#2C221E] via-[#4A3B35] to-[#2C221E] p-1.5 shadow-md shrink-0 flex items-center justify-center ${spinning ? 'vinyl-spin' : ''}">
+                      <div class="w-full h-full rounded-full border border-white/15 flex items-center justify-center">
+                        <div class="w-7 h-7 rounded-full bg-[#A61C3C] border-2 border-[#FDFBF7] flex items-center justify-center text-[9px] text-white">♥</div>
+                      </div>
+                    </div>
+
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-start justify-between gap-2">
+                        <h3 class="font-serif font-bold text-2xl text-[#2C221E] truncate">${esc(s.title)}</h3>
+                        ${canEdit() ? `
+                          <button onclick="deleteRecord('songs', '${s.id}')" class="text-red-700 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                        ` : ''}
+                      </div>
+                      <p class="text-xs font-semibold text-[#A61C3C]">${esc(s.artist)}</p>
+
+                      <div class="mt-3 flex items-center gap-2">
+                        <button onclick="activeSongId = (activeSongId === '${s.id}' ? null : '${s.id}'); renderView()"
+                          class="px-3.5 py-1.5 rounded-full bg-[#A61C3C] text-white text-xs font-semibold flex items-center gap-1.5">
+                          <i data-lucide="${spinning ? 'pause' : 'play'}" class="w-3 h-3"></i>
+                          <span>${spinning ? 'Pause Vinyl' : 'Spin Record'}</span>
+                        </button>
+                        ${s.link ? `
+                          <a href="${esc(s.link)}" target="_blank" rel="noopener noreferrer"
+                            class="px-3.5 py-1.5 rounded-full bg-[#FDFBF7] border border-[#E3D6C5] text-xs font-semibold hover:bg-[#EFE7DB]">
+                            Listen External ↗
+                          </a>
+                        ` : ''}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="space-y-2.5 bg-[#FDFBF7] p-4 rounded-2xl border border-[#E3D6C5] text-xs sm:text-sm">
+                    <div>
+                      <span class="font-semibold text-[#A61C3C]">Why I chose this song:</span>
+                      <p class="text-[#2C221E] mt-0.5">${esc(s.whyChosen)}</p>
+                    </div>
+                    <div class="pt-2 border-t border-[#E3D6C5]/60">
+                      <span class="font-semibold text-[#75645C]">The memory attached to it:</span>
+                      <p class="text-[#2C221E] mt-0.5">${esc(s.associatedMemory)}</p>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openSongModal() {
+      if (!canEdit()) return;
+      openModal(`
+        <div class="p-6 space-y-4">
+          <h3 class="font-serif font-bold text-2xl text-[#2C221E]">Add a Song to Our Playlist</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" id="s-title" placeholder="Song title..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+            <input type="text" id="s-artist" placeholder="Artist name..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+          </div>
+          <input type="url" id="s-link" placeholder="YouTube or Spotify link..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+          <textarea id="s-why" rows="2" placeholder="Why I chose this song..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm"></textarea>
+          <textarea id="s-mem" rows="2" placeholder="The memory attached to it..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm"></textarea>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-xs font-semibold">Cancel</button>
+            <button onclick="saveSong()" class="px-6 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">Add Song 🎶</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveSong() {
+      const title = document.getElementById('s-title').value.trim();
+      if (!title) return;
+      appData.songs.unshift({
+        id: 'song_' + Date.now(),
+        title,
+        artist: document.getElementById('s-artist').value.trim() || 'Favorite Artist',
+        link: document.getElementById('s-link').value.trim(),
+        whyChosen: document.getElementById('s-why').value.trim() || 'Always reminds me of you',
+        associatedMemory: document.getElementById('s-mem').value.trim() || 'A quiet moment with you'
+      });
+      saveData();
+      closeModal();
+      renderView();
+      showToast('Song added to Our Songs 🎶');
+    }
+
+    // =========================================================
+    // 14. LITTLE THINGS
+    // =========================================================
+    function viewLittleThings(root) {
+      root.innerHTML = `
+        <div class="page-enter space-y-6">
+          <div class="bg-[#FDFBF7] p-6 rounded-3xl border border-[#E3D6C5] flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif font-bold text-3xl text-[#2C221E]">🌸 Things That Remind Me of You</h2>
+              <p class="text-xs sm:text-sm text-[#75645C]">Snapshots, places, quotes you said, gifts, and tiny passing details from my days</p>
+            </div>
+            ${canEdit() ? `
+              <button onclick="openLittleThingModal()" class="px-5 py-2.5 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">
+                + Add Little Detail
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${appData.littleThings.map(lt => `
+              <div class="bg-[#FDFBF7] rounded-3xl p-5 border border-[#E3D6C5] shadow-2xs flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-full bg-[#EFE7DB] text-[#A61C3C] text-[11px] font-semibold">${esc(lt.type)}</span>
+                    ${canEdit() ? `
+                      <button onclick="deleteRecord('littleThings', '${lt.id}')" class="text-red-700 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    ` : ''}
+                  </div>
+                  ${lt.imageUrl ? `<img src="${lt.imageUrl}" class="w-full h-44 object-cover rounded-2xl mb-3 border border-[#E3D6C5]" />` : ''}
+                  <h3 class="font-serif font-bold text-xl text-[#2C221E] mb-1">${esc(lt.title)}</h3>
+                  <p class="text-sm text-[#2C221E]/85 leading-relaxed">${esc(lt.detail)}</p>
+                </div>
+                <div class="mt-4 pt-2 border-t border-[#E3D6C5]/60 text-[11px] text-[#75645C]">
+                  ${formatDate(lt.date)}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openLittleThingModal() {
+      if (!canEdit()) return;
+      const types = ['Photo I Saw', 'Place That Reminds Me of You', 'Quote You Said', 'Passing Moment', 'Gift for You', 'Daily Detail'];
+      openModal(`
+        <div class="p-6 space-y-4">
+          <h3 class="font-serif font-bold text-2xl text-[#2C221E]">Add Something That Reminds Me of Ammar</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <select id="lt-type" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] bg-white text-sm">
+              ${types.map(t => `<option value="${t}">${t}</option>`).join('')}
+            </select>
+            <input type="text" id="lt-title" placeholder="Title..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+          </div>
+          <textarea id="lt-detail" rows="3" placeholder="Write the detail..." class="w-full p-3 rounded-2xl border border-[#E3D6C5] text-sm"></textarea>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Optional Photo</label>
+            <input type="file" accept="image/*" onchange="processImageUpload(this, (url)=>{ document.getElementById('lt-img').value=url; showToast('Photo attached'); })" class="text-xs" />
+            <input type="hidden" id="lt-img" value="" />
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-xs font-semibold">Cancel</button>
+            <button onclick="saveLittleThing()" class="px-6 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">Save ♥</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveLittleThing() {
+      const title = document.getElementById('lt-title').value.trim();
+      const detail = document.getElementById('lt-detail').value.trim();
+      if (!title || !detail) return;
+      appData.littleThings.unshift({
+        id: 'lt_' + Date.now(),
+        type: document.getElementById('lt-type').value,
+        title,
+        detail,
+        date: new Date().toISOString().split('T')[0],
+        imageUrl: document.getElementById('lt-img').value
+      });
+      saveData();
+      closeModal();
+      renderView();
+      showToast('Added to Little Things ♥');
+    }
+
+    // =========================================================
+    // 15. FUTURE LETTERS (TIME CAPSULES)
+    // =========================================================
+    function viewFutureLetters(root) {
+      root.innerHTML = `
+        <div class="page-enter space-y-6">
+          <div class="bg-[#FDFBF7] p-6 rounded-3xl border border-[#E3D6C5] flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif font-bold text-3xl text-[#2C221E]">⏳ Future Letters (Time Capsules)</h2>
+              <p class="text-xs sm:text-sm text-[#75645C]">Sealed across time—strictly locked until the chosen moment arrives</p>
+            </div>
+            ${canEdit() ? `
+              <button onclick="openFutureModal()" class="px-5 py-2.5 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">
+                + Seal Future Letter
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${appData.futureLetters.map(fl => {
+              const target = new Date(fl.unlockDate);
+              const unlocked = Date.now() >= target.getTime();
+              return `
+                <div class="rounded-3xl p-6 border ${unlocked ? 'stationery-sheet border-[#A61C3C]/35' : 'bg-[#EFE7DB]/65 border-[#E3D6C5]'} flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="px-3 py-1 rounded-full text-[11px] font-semibold ${unlocked ? 'bg-emerald-900/10 text-emerald-900' : 'bg-[#A61C3C] text-white'}">
+                        ${unlocked ? '🔓 Time Capsule Unlocked' : '🔒 Locked Time Capsule'}
+                      </span>
+                      ${canEdit() ? `
+                        <button onclick="deleteRecord('futureLetters', '${fl.id}')" class="text-red-700 p-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      ` : ''}
+                    </div>
+
+                    <h3 class="font-serif font-bold text-2xl text-[#2C221E] mb-1">${esc(fl.title)}</h3>
+                    <p class="text-xs text-[#75645C] mb-4">Occasion: <strong>${esc(fl.occasion)}</strong> • ${esc(fl.recipient || 'For Ammar')}</p>
+
+                    ${unlocked ? `
+                      <div class="bg-[#FDFBF7] p-5 rounded-2xl border border-[#E3D6C5] font-serif text-lg text-[#2C221E] leading-relaxed whitespace-pre-line">
+                        ${esc(fl.content)}
+                      </div>
+                    ` : `
+                      <div class="bg-[#FDFBF7] p-5 rounded-2xl border border-[#E3D6C5] text-center">
+                        <div class="text-[11px] uppercase tracking-wider text-[#75645C] mb-1">Opens In</div>
+                        <div class="font-serif font-bold text-xl text-[#A61C3C] capsule-timer" data-target="${fl.unlockDate}">
+                          Calculating...
+                        </div>
+                        <div class="text-xs text-[#75645C] mt-1.5">Unlocks on ${formatDate(fl.unlockDate)}</div>
+                      </div>
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      const tick = () => {
+        document.querySelectorAll('.capsule-timer').forEach(el => {
+          const target = new Date(el.getAttribute('data-target')).getTime();
+          const diff = target - Date.now();
+          if (diff <= 0) {
+            el.textContent = 'Ready to open! Refresh view ♥';
+            return;
+          }
+          const d = Math.floor(diff / 86400000);
+          const h = Math.floor((diff / 3600000) % 24);
+          const m = Math.floor((diff / 60000) % 60);
+          const s = Math.floor((diff / 1000) % 60);
+          el.textContent = `${d}d : ${h}h : ${m}m : ${s}s`;
+        });
+      };
+      tick();
+      countdownTimer = setInterval(tick, 1000);
+    }
+
+    function openFutureModal() {
+      if (!canEdit()) return;
+      openModal(`
+        <div class="p-6 space-y-4">
+          <h3 class="font-serif font-bold text-2xl text-[#2C221E]">Seal a Letter for the Future</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" id="fl-title" placeholder="Letter title..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+            <input type="text" id="fl-occ" placeholder="Occasion (Anniversary, Birthday)..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Unlock Date & Time</label>
+              <input type="datetime-local" id="fl-date" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Recipient</label>
+              <select id="fl-rec" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] bg-white text-sm">
+                <option value="For Ammar">For Ammar ♥</option>
+                <option value="For Maryam">For Myself (Maryam)</option>
+                <option value="For Both of Us">For Both of Us ✨</option>
+              </select>
+            </div>
+          </div>
+          <textarea id="fl-body" rows="5" placeholder="Write your message across time..." class="w-full p-3 rounded-2xl border border-[#E3D6C5] font-serif text-lg"></textarea>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-xs font-semibold">Cancel</button>
+            <button onclick="saveFuture()" class="px-6 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">Lock Time Capsule ⏳</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveFuture() {
+      const title = document.getElementById('fl-title').value.trim();
+      const unlockDate = document.getElementById('fl-date').value;
+      const content = document.getElementById('fl-body').value.trim();
+      if (!title || !unlockDate || !content) return;
+      appData.futureLetters.unshift({
+        id: 'fl_' + Date.now(),
+        title,
+        occasion: document.getElementById('fl-occ').value.trim() || 'Special Day',
+        unlockDate,
+        recipient: document.getElementById('fl-rec').value,
+        content
+      });
+      saveData();
+      closeModal();
+      renderView();
+      showToast('Future letter locked until its date ⏳♥');
+    }
+
+    // =========================================================
+    // 16. OUR SPECIAL CALENDAR
+    // =========================================================
+    function viewCalendar(root) {
+      const year = calendarCursor.getFullYear();
+      const month = calendarCursor.getMonth();
+      const title = calendarCursor.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      const firstDay = new Date(year, month, 1).getDay();
+      const totalDays = new Date(year, month + 1, 0).getDate();
+      const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+      let gridHtml = '';
+      for (let i = 0; i < firstDay; i++) {
+        gridHtml += `<div class="p-2 rounded-2xl bg-[#EFE7DB]/25"></div>`;
+      }
+
+      for (let d = 1; d <= totalDays; d++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const ev = appData.calendarEvents.some(e => e.date === iso);
+        const lt = appData.letters.some(l => l.date === iso);
+        const dr = appData.diaries.some(x => x.date === iso);
+        const mm = appData.memories.some(m => m.date === iso);
+        const marked = ev || lt || dr || mm;
+
+        gridHtml += `
+          <button onclick="openDaySheet('${iso}')"
+            class="p-2 sm:p-3 rounded-2xl border transition flex flex-col items-center justify-between min-h-[66px] ${marked ? 'bg-[#EFE7DB] border-[#A61C3C]/45 font-semibold' : 'bg-[#FDFBF7] border-[#E3D6C5]/70 hover:bg-[#EFE7DB]/40'}">
+            <span class="text-xs sm:text-sm ${marked ? 'text-[#A61C3C]' : 'text-[#2C221E]'}">${d}</span>
+            <div class="flex gap-0.5 text-[10px] mt-1">
+              ${ev ? '<span class="text-[#B91C1C]">♥</span>' : ''}
+              ${lt ? '<span>💌</span>' : ''}
+              ${dr ? '<span>📔</span>' : ''}
+              ${mm ? '<span>📸</span>' : ''}
+            </div>
+          </button>
+        `;
+      }
+
+      root.innerHTML = `
+        <div class="page-enter space-y-6">
+          <div class="bg-[#FDFBF7] p-6 rounded-3xl border border-[#E3D6C5] flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif font-bold text-3xl text-[#2C221E]">📅 Our Special Calendar</h2>
+              <p class="text-xs sm:text-sm text-[#75645C]">Anniversaries, birthdays, memories, and every day I wrote for you</p>
+            </div>
+            ${canEdit() ? `
+              <button onclick="openCalendarEventModal()" class="px-5 py-2.5 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">
+                + Add Special Date
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="bg-[#FDFBF7] p-5 sm:p-6 rounded-3xl border border-[#E3D6C5]">
+            <div class="flex items-center justify-between mb-5">
+              <button onclick="calendarCursor.setMonth(calendarCursor.getMonth()-1); renderView()" class="px-3.5 py-1.5 rounded-full bg-[#F7F2EA] border border-[#E3D6C5] text-xs font-semibold">← Prev</button>
+              <h3 class="font-serif font-bold text-2xl text-[#2C221E]">${title}</h3>
+              <button onclick="calendarCursor.setMonth(calendarCursor.getMonth()+1); renderView()" class="px-3.5 py-1.5 rounded-full bg-[#F7F2EA] border border-[#E3D6C5] text-xs font-semibold">Next →</button>
+            </div>
+
+            <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-semibold text-[#75645C] mb-2">
+              ${weekdays.map(w => `<div>${w}</div>`).join('')}
+            </div>
+
+            <div class="grid grid-cols-7 gap-1.5">
+              ${gridHtml}
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-[#E3D6C5] flex flex-wrap gap-4 text-xs text-[#75645C]">
+              <span><strong class="text-[#B91C1C]">♥</strong> Milestone / Special Date</span>
+              <span>💌 Letter Written</span>
+              <span>📔 Journal Entry</span>
+              <span>📸 Memory Captured</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openDaySheet(iso) {
+      const evs = appData.calendarEvents.filter(e => e.date === iso);
+      const lts = appData.letters.filter(l => l.date === iso);
+      const drs = appData.diaries.filter(d => d.date === iso);
+      const mms = appData.memories.filter(m => m.date === iso);
+
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif font-bold text-2xl text-[#2C221E]">${formatDate(iso)}</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-full bg-[#F7F2EA]"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          ${evs.length + lts.length + drs.length + mms.length === 0
+            ? `<p class="text-sm text-[#75645C] py-4 text-center">No recorded entries on this day yet.</p>`
+            : `
+              <div class="space-y-2 text-sm">
+                ${evs.map(e => `<div class="p-3 rounded-2xl bg-[#EFE7DB]"><span class="text-[#B91C1C]">♥</span> <strong>${esc(e.title)}</strong> — ${esc(e.note)}</div>`).join('')}
+                ${lts.map(l => `<div class="p-3 rounded-2xl bg-[#F7F2EA] border border-[#E3D6C5]">💌 Letter: <strong>${esc(l.title)}</strong></div>`).join('')}
+                ${drs.map(d => `<div class="p-3 rounded-2xl bg-[#F7F2EA] border border-[#E3D6C5]">📔 Journal: <strong>${esc(d.title)}</strong></div>`).join('')}
+                ${mms.map(m => `<div class="p-3 rounded-2xl bg-[#EFE7DB]">📸 Memory: <strong>${esc(m.title)}</strong></div>`).join('')}
+              </div>
+            `
+          }
+          ${canEdit() ? `
+            <div class="flex justify-end">
+              <button onclick="openCalendarEventModal('${iso}')" class="px-4 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">+ Add Event Here</button>
+            </div>
+          ` : ''}
+        </div>
+      `);
+    }
+
+    function openCalendarEventModal(preset = '') {
+      if (!canEdit()) return;
+      openModal(`
+        <div class="p-6 space-y-4">
+          <h3 class="font-serif font-bold text-2xl text-[#2C221E]">Add Special Date</h3>
+          <input type="date" id="ev-date" value="${preset || new Date().toISOString().split('T')[0]}" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+          <input type="text" id="ev-title" placeholder="Ammar's Birthday, Anniversary..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+          <input type="text" id="ev-note" placeholder="A sweet note..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-xs font-semibold">Cancel</button>
+            <button onclick="saveCalendarEvent()" class="px-6 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">Save Date ♥</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveCalendarEvent() {
+      const date = document.getElementById('ev-date').value;
+      const title = document.getElementById('ev-title').value.trim();
+      if (!date || !title) return;
+      appData.calendarEvents.push({
+        id: 'ev_' + Date.now(),
+        date,
+        title,
+        note: document.getElementById('ev-note').value.trim()
+      });
+      saveData();
+      closeModal();
+      renderView();
+      showToast('Special date marked on calendar ♥');
+    }
+
+    // =========================================================
+    // 17. A NOTE FROM THE PAST
+    // =========================================================
+    function drawPastMemory() {
+      const filter = appData.settings.pastMemoryFilter || 'anytime';
+      const now = Date.now();
+      const minAgeMs = filter === '1w' ? 7 * 86400000
+        : filter === '1m' ? 30 * 86400000
+        : filter === '6m' ? 180 * 86400000
+        : 0;
+
+      const all = [
+        ...appData.letters.filter(l => !l.isDraft).map(l => ({ kind: 'Past Letter 💌', title: l.title, date: l.date, text: l.content })),
+        ...appData.diaries.map(d => ({ kind: 'Past Journal Entry 📔', title: d.title, date: d.date, text: d.content })),
+        ...appData.memories.map(m => ({ kind: 'Saved Memory 📸', title: m.title, date: m.date, text: m.description }))
+      ];
+
+      const eligible = all.filter(item => (now - new Date(item.date).getTime()) >= minAgeMs);
+      const pool = eligible.length ? eligible : all;
+      if (pool.length) {
+        activePastMemory = pool[Math.floor(Math.random() * pool.length)];
+      }
+    }
+
+    function viewPastMemory(root) {
+      if (!activePastMemory) drawPastMemory();
+      root.innerHTML = `
+        <div class="page-enter space-y-6 max-w-3xl mx-auto">
+          <div class="bg-[#FDFBF7] p-6 rounded-3xl border border-[#E3D6C5] text-center">
+            <h2 class="font-serif font-bold text-3xl text-[#2C221E]">🕰️ A Note from the Past</h2>
+            <p class="text-xs sm:text-sm text-[#75645C] mt-1">Rediscovering feelings and words written in earlier days</p>
+          </div>
+
+          ${activePastMemory ? `
+            <div class="stationery-sheet rounded-3xl p-7 sm:p-10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="px-3.5 py-1 rounded-full bg-[#EFE7DB] text-[#A61C3C] text-xs font-semibold">${activePastMemory.kind}</span>
+                <span class="text-xs text-[#75645C]">Written on ${formatDate(activePastMemory.date)}</span>
+              </div>
+              <h3 class="font-serif font-bold text-2xl sm:text-3xl text-[#2C221E] mb-4">${esc(activePastMemory.title)}</h3>
+              <div class="lined-journal p-5 rounded-2xl border border-[#E3D6C5] font-serif text-xl text-[#2C221E] leading-loose whitespace-pre-line">
+                ${esc(activePastMemory.text)}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-[#FDFBF7] p-4 rounded-2xl border border-[#E3D6C5]">
+            <div class="flex items-center gap-2 text-xs font-medium">
+              <span class="text-[#75645C]">Timeframe:</span>
+              <select onchange="appData.settings.pastMemoryFilter=this.value; saveData(); drawPastMemory(); renderView()" class="p-2 rounded-full border border-[#E3D6C5] bg-[#F7F2EA] text-xs">
+                <option value="anytime" ${appData.settings.pastMemoryFilter === 'anytime' ? 'selected' : ''}>Anytime</option>
+                <option value="1w" ${appData.settings.pastMemoryFilter === '1w' ? 'selected' : ''}>1+ Week Ago</option>
+                <option value="1m" ${appData.settings.pastMemoryFilter === '1m' ? 'selected' : ''}>1+ Month Ago</option>
+                <option value="6m" ${appData.settings.pastMemoryFilter === '6m' ? 'selected' : ''}>6+ Months Ago</option>
+              </select>
+            </div>
+            <button onclick="drawPastMemory(); renderView(); popHearts(event)"
+              class="px-5 py-2.5 rounded-full bg-[#A61C3C] text-white text-xs font-semibold shadow-xs">
+              Draw Another Memory ♥
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 18. EVERYTHING I WROTE TO YOU & FAVORITES
+    // =========================================================
+    function viewEverything(root) {
+      const timeline = [
+        ...appData.letters.filter(l => !l.isDraft).map(l => ({ tag: 'Letter 💌', title: l.title, date: l.date, text: l.content })),
+        ...appData.diaries.map(d => ({ tag: 'Journal 📔', title: d.title, date: d.date, text: d.content })),
+        ...appData.memories.map(m => ({ tag: 'Memory 📸', title: m.title, date: m.date, text: m.description })),
+        ...appData.littleThings.map(lt => ({ tag: 'Little Detail 🌸', title: lt.title, date: lt.date, text: lt.detail }))
+      ].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      root.innerHTML = `
+        <div class="page-enter space-y-6">
+          <div class="stationery-sheet p-6 rounded-3xl flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif font-bold text-3xl text-[#2C221E]">📜 Everything I Wrote to You</h2>
+              <p class="text-xs sm:text-sm text-[#75645C]">The complete chronological anthology of our story (${timeline.length} entries)</p>
+            </div>
+            <button onclick="printFullBookPDF()" class="px-5 py-2.5 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">
+              Export Full Anthology (PDF)
+            </button>
+          </div>
+
+          <div class="relative border-l-2 border-[#E3D6C5] pl-6 space-y-5 ml-2">
+            ${timeline.map(item => `
+              <div class="bg-[#FDFBF7] p-5 rounded-3xl border border-[#E3D6C5] shadow-2xs relative">
+                <span class="w-3.5 h-3.5 rounded-full bg-[#B91C1C] absolute -left-[31px] top-6 border-2 border-[#F7F2EA]"></span>
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                  <span class="font-semibold text-[#A61C3C]">${item.tag}</span>
+                  <span class="text-[#75645C]">${formatDate(item.date)}</span>
+                </div>
+                <h3 class="font-serif font-bold text-xl text-[#2C221E] mb-1">${esc(item.title)}</h3>
+                <p class="text-sm text-[#2C221E]/85 whitespace-pre-line leading-relaxed">${esc(item.text)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function viewFavorites(root) {
+      const favs = appData.letters.filter(l => l.isFavorite && !l.isDraft);
+      root.innerHTML = `
+        <div class="page-enter space-y-6">
+          <div class="bg-[#FDFBF7] p-6 rounded-3xl border border-[#E3D6C5]">
+            <h2 class="font-serif font-bold text-3xl text-[#2C221E]">♥ Saved Favorites</h2>
+            <p class="text-xs sm:text-sm text-[#75645C]">Letters kept closest to the heart</p>
+          </div>
+          ${favs.length === 0 ? `
+            <div class="text-center py-12 bg-[#FDFBF7] rounded-3xl border border-[#E3D6C5]">
+              <p class="text-sm text-[#75645C]">Tap the heart icon on any letter to keep it here.</p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              ${favs.map(l => `
+                <div class="stationery-sheet p-6 rounded-3xl">
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-semibold text-[#A61C3C]">${esc(l.category)}</span>
+                    <button onclick="readLetter('${l.id}')" class="text-xs font-semibold underline text-[#A61C3C]">Open Letter</button>
+                  </div>
+                  <h3 class="font-serif font-bold text-2xl mb-2">${esc(l.title)}</h3>
+                  <p class="text-sm text-[#2C221E]/80 line-clamp-3">${esc(l.content)}</p>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function viewCustomSection(root, secId) {
+      const sec = (appData.customSections || []).find(s => s.id === secId);
+      if (!sec) { viewHome(root); return; }
+      root.innerHTML = `
+        <div class="page-enter space-y-6">
+          <div class="bg-[#FDFBF7] p-6 rounded-3xl border border-[#E3D6C5] flex items-center justify-between">
+            <div>
+              <h2 class="font-serif font-bold text-3xl text-[#2C221E]">${sec.emoji || '🎀'} ${esc(sec.title)}</h2>
+              <p class="text-xs text-[#75645C] mt-1">A special room created by Maryam for Ammar ♥</p>
+            </div>
+            ${canEdit() ? `<button onclick="openCustomItemModal('${sec.id}')" class="px-4 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">+ Add Note</button>` : ''}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${(sec.items || []).map(it => `
+              <div class="bg-[#FDFBF7] p-5 rounded-3xl border border-[#E3D6C5]">
+                <h3 class="font-serif font-bold text-xl text-[#A61C3C] mb-1">${esc(it.title)}</h3>
+                <p class="text-sm text-[#2C221E] whitespace-pre-line">${esc(it.text)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 19. GLOBAL SEARCH MODAL
+    // =========================================================
+    function openGlobalSearch() {
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif font-bold text-2xl text-[#2C221E]">Search Ammar’s World</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-full bg-[#F7F2EA]"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <input type="text" oninput="runSearch(this.value)" placeholder="Type any word, memory, song, or date..." class="w-full p-3 rounded-full border border-[#E3D6C5] bg-[#F7F2EA]/70 text-sm focus:outline-none focus:border-[#A61C3C]" autofocus />
+          <div id="search-results-box" class="space-y-2 max-h-80 overflow-y-auto text-sm">
+            <p class="text-center text-xs text-[#75645C] py-6">Start typing to search across letters, journal entries, memories, and love notes...</p>
+          </div>
+        </div>
+      `);
+    }
+
+    function runSearch(q) {
+      const box = document.getElementById('search-results-box');
+      if (!box) return;
+      const term = q.trim().toLowerCase();
+      if (!term) {
+        box.innerHTML = `<p class="text-center text-xs text-[#75645C] py-6">Start typing to search...</p>`;
+        return;
+      }
+      const hits = [];
+      appData.letters.filter(l => !l.isDraft).forEach(l => {
+        if ((l.title + l.content).toLowerCase().includes(term)) hits.push({ kind: 'Letter 💌', title: l.title, route: 'letters' });
+      });
+      appData.diaries.forEach(d => {
+        if ((d.title + d.content).toLowerCase().includes(term)) hits.push({ kind: 'Journal 📔', title: d.title, route: 'diary' });
+      });
+      appData.memories.forEach(m => {
+        if ((m.title + m.description).toLowerCase().includes(term)) hits.push({ kind: 'Memory 📸', title: m.title, route: 'memories' });
+      });
+      appData.thingsILove.forEach(t => {
+        if (t.text.toLowerCase().includes(term)) hits.push({ kind: 'What I Love ♥', title: t.text, route: 'love-list' });
+      });
+
+      box.innerHTML = hits.length === 0
+        ? `<p class="text-center text-xs text-[#75645C] py-6">No matches found for "${esc(q)}"</p>`
+        : hits.map(h => `
+            <button onclick="closeModal(); navigateTo('${h.route}')" class="w-full text-left p-3 rounded-2xl bg-[#F7F2EA] hover:bg-[#EFE7DB] flex items-center justify-between gap-2">
+              <span class="font-medium text-[#2C221E] truncate">${esc(h.title)}</span>
+              <span class="text-xs font-semibold text-[#A61C3C] shrink-0">${h.kind}</span>
+            </button>
+          `).join('');
+    }
+
+    // =========================================================
+    // 20. MARYAM'S PRIVATE STUDIO (ZERO-HINT PIN GATE)
+    // =========================================================
+    function openAdminGate() {
+      if (isAdminLoggedIn) {
+        isPreviewAsAmmar = false;
+        document.getElementById('preview-mode-bar').classList.add('hidden');
+        navigateTo('studio');
+        return;
+      }
+      openModal(`
+        <div class="p-8 text-center space-y-5">
+          <div class="w-12 h-12 rounded-full bg-[#EFE7DB] text-[#A61C3C] mx-auto flex items-center justify-center text-xl">♥</div>
+          <h3 class="font-serif font-bold text-2xl text-[#2C221E]">Maryam’s Studio</h3>
+          <input type="password" inputmode="numeric" id="studio-pin-field" placeholder="••••"
+            class="w-44 mx-auto text-center tracking-widest text-xl p-3 rounded-2xl border border-[#E3D6C5] bg-[#F7F2EA] block focus:outline-none focus:border-[#A61C3C]"
+            onkeydown="if(event.key==='Enter') checkStudioPin()" autofocus />
+          <div class="flex justify-center gap-2 pt-1">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-xs font-semibold">Cancel</button>
+            <button onclick="checkStudioPin()" class="px-6 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">Enter ♥</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function checkStudioPin() {
+      const entered = document.getElementById('studio-pin-field').value.trim();
+      if (entered === String(appData.settings.adminPin)) {
+        isAdminLoggedIn = true;
+        isPreviewAsAmmar = false;
+        closeModal();
+        navigateTo('studio');
+        showToast('Welcome back, Maryam ♥');
+      } else {
+        showToast('Incorrect PIN');
+      }
+    }
+
+    function enterVisitorPreview() {
+      isPreviewAsAmmar = true;
+      document.getElementById('preview-mode-bar').classList.remove('hidden');
+      navigateTo('home');
+    }
+
+    function exitVisitorPreview() {
+      isPreviewAsAmmar = false;
+      document.getElementById('preview-mode-bar').classList.add('hidden');
+      navigateTo('studio');
+    }
+
+    function lockStudio() {
+      isAdminLoggedIn = false;
+      isPreviewAsAmmar = false;
+      document.getElementById('preview-mode-bar').classList.add('hidden');
+      navigateTo('home');
+      showToast('Studio locked 🔒');
+    }
+
+    function viewAdminStudio(root) {
+      const savedFb = localStorage.getItem(FB_CONFIG_KEY) || '';
+      root.innerHTML = `
+        <div class="page-enter space-y-6">
+          <!-- Studio Header -->
+          <div class="bg-[#2C221E] text-[#FDFBF7] p-6 sm:p-8 rounded-3xl shadow-md flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-[#D9777F] font-semibold">Private Creator Mode</span>
+              <h2 class="font-serif font-bold text-3xl mt-0.5">Maryam’s Studio ♥</h2>
+              <p class="text-xs text-[#FDFBF7]/75 mt-1">Only you can add, edit, or delete here. Ammar sees a pure read-only world.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="enterVisitorPreview()" class="px-4 py-2 rounded-full bg-[#FDFBF7] text-[#2C221E] text-xs font-semibold">
+                Preview as Ammar 👁️
+              </button>
+              <button onclick="lockStudio()" class="px-4 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">
+                Lock Studio 🔒
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Create Toolbar -->
+          <div class="bg-[#FDFBF7] p-5 rounded-3xl border border-[#E3D6C5]">
+            <h3 class="font-serif font-bold text-xl text-[#2C221E] mb-3">Quick Create</h3>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openLetterModal()" class="px-4 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">+ Write Letter</button>
+              <button onclick="openDiaryModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-[#2C221E] text-xs font-semibold">+ Journal Entry</button>
+              <button onclick="openMemoryModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-[#2C221E] text-xs font-semibold">+ Polaroid Memory</button>
+              <button onclick="openNewEnvelopeModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-[#2C221E] text-xs font-semibold">+ Open When Envelope</button>
+              <button onclick="openLoveNoteModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-[#2C221E] text-xs font-semibold">+ What I Love</button>
+              <button onclick="openSomedayModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-[#2C221E] text-xs font-semibold">+ Someday Dream</button>
+              <button onclick="openSongModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-[#2C221E] text-xs font-semibold">+ Our Song</button>
+              <button onclick="openLittleThingModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-[#2C221E] text-xs font-semibold">+ Little Detail</button>
+              <button onclick="openFutureModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-[#2C221E] text-xs font-semibold">+ Time Capsule</button>
+              <button onclick="openCalendarEventModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-[#2C221E] text-xs font-semibold">+ Calendar Date</button>
+            </div>
+          </div>
+
+          <!-- Settings & Cloud Sync -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-[#FDFBF7] p-6 rounded-3xl border border-[#E3D6C5] space-y-4">
+              <h3 class="font-serif font-bold text-2xl text-[#2C221E]">Entrance & Security Settings</h3>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1">Message of the Day</label>
+                <textarea id="st-motd" rows="3" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] bg-[#F7F2EA]/50 text-xs">${esc(appData.settings.messageOfTheDay)}</textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1">A Little Thing I Want to Tell You Today</label>
+                <textarea id="st-small" rows="2" class="w-full p-2.5 rounded-xl border border-[#E3D6C5] bg-[#F7F2EA]/50 text-xs">${esc(appData.settings.smallThingToday)}</textarea>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Story Start Date</label>
+                  <input type="date" id="st-date" value="${appData.settings.startDate}" class="w-full p-2 rounded-xl border border-[#E3D6C5] text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Maryam’s Secret PIN</label>
+                  <input type="text" id="st-pin" value="${esc(appData.settings.adminPin)}" class="w-full p-2 rounded-xl border border-[#E3D6C5] text-xs" />
+                </div>
+              </div>
+
+              <button onclick="saveStudioSettings()" class="w-full py-2.5 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">
+                Save Entrance & Security Settings ♥
+              </button>
+            </div>
+
+            <!-- Cloud Sync, Custom Rooms & Backups -->
+            <div class="bg-[#FDFBF7] p-6 rounded-3xl border border-[#E3D6C5] space-y-4">
+              <h3 class="font-serif font-bold text-2xl text-[#2C221E]">Cloud Sync, Rooms & Backups</h3>
+
+              <!-- Firebase Cloud Sync Box -->
+              <div class="bg-[#F7F2EA] p-4 rounded-2xl border border-[#E3D6C5] space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-[#2C221E]">Cloud Sync (Firebase: for-ammar)</span>
+                  <span class="text-[11px] font-semibold ${isCloudConnected ? 'text-emerald-800' : 'text-[#A61C3C]'}">
+                    ${isCloudConnected ? 'Connected ♥' : 'Auto-connecting'}
+                  </span>
+                </div>
+                <textarea id="fb-cfg-input" rows="2" placeholder='Optional: paste full firebaseConfig JSON here...' class="w-full p-2 rounded-xl border border-[#E3D6C5] bg-white text-[11px] font-mono">${esc(savedFb)}</textarea>
+                <button onclick="applyCustomFirebaseConfig()" class="px-4 py-1.5 rounded-full bg-[#2C221E] text-white text-xs font-semibold">
+                  Connect & Sync Now
+                </button>
+              </div>
+
+              <!-- Custom Room Creator -->
+              <div class="bg-[#F7F2EA] p-4 rounded-2xl border border-[#E3D6C5] space-y-2">
+                <div class="text-xs font-semibold">Create a New Custom Section:</div>
+                <div class="flex gap-2">
+                  <input type="text" id="cs-emoji" value="🎀" class="w-12 p-2 rounded-xl border border-[#E3D6C5] text-center bg-white text-xs" />
+                  <input type="text" id="cs-title" placeholder="New room name..." class="flex-1 p-2 rounded-xl border border-[#E3D6C5] bg-white text-xs" />
+                  <button onclick="addCustomRoom()" class="px-4 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">Create</button>
+                </div>
+                ${(appData.customSections || []).map(s => `
+                  <div class="flex items-center justify-between bg-white px-3 py-1.5 rounded-xl text-xs border border-[#E3D6C5]">
+                    <span>${s.emoji} ${esc(s.title)}</span>
+                    <button onclick="removeCustomRoom('${s.id}')" class="text-red-700 font-semibold">Remove</button>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Export / Import / Clean Samples -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button onclick="downloadJSONBackup()" class="p-3 rounded-2xl bg-[#EFE7DB] hover:bg-[#E3D6C5] text-xs font-semibold">
+                  Export Backup (.json)
+                </button>
+                <label class="p-3 rounded-2xl bg-[#EFE7DB] hover:bg-[#E3D6C5] text-xs font-semibold text-center cursor-pointer">
+                  Import Backup (.json)
+                  <input type="file" accept=".json" onchange="uploadJSONBackup(this)" class="hidden" />
+                </label>
+                <button onclick="printFullBookPDF()" class="p-3 rounded-2xl bg-[#F7F2EA] border border-[#E3D6C5] text-[#A61C3C] text-xs font-semibold">
+                  Export Letters & Journal (PDF)
+                </button>
+                <button onclick="wipeStarterSamples()" class="p-3 rounded-2xl bg-red-50 hover:bg-red-100 text-red-800 text-xs font-semibold">
+                  Clear Starter Samples
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function applyCustomFirebaseConfig() {
+      const raw = document.getElementById('fb-cfg-input').value.trim();
+      if (!raw) {
+        saveData();
+        showToast('Synced with for-ammar cloud ♥');
+        return;
+      }
+      try {
+        // Extract JSON object even if user pasted `const firebaseConfig = { ... };`
+        const start = raw.indexOf('{');
+        const end = raw.lastIndexOf('}');
+        if (start === -1 || end === -1) throw new Error('Invalid');
+        const jsonLike = raw.slice(start, end + 1)
+          .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+          .replace(/'/g, '"');
+        const parsed = JSON.parse(jsonLike);
+        localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(parsed));
+        showToast('Config saved! Reloading cloud sync...');
+        setTimeout(() => location.reload(), 600);
+      } catch {
+        showToast('Please paste valid firebaseConfig { ... }');
+      }
+    }
+
+    function saveStudioSettings() {
+      appData.settings.messageOfTheDay = document.getElementById('st-motd').value.trim();
+      appData.settings.smallThingToday = document.getElementById('st-small').value.trim();
+      appData.settings.startDate = document.getElementById('st-date').value;
+      const pin = document.getElementById('st-pin').value.trim();
+      if (pin) appData.settings.adminPin = pin;
+      saveData();
+      showToast('All settings saved permanently ♥');
+    }
+
+    function addCustomRoom() {
+      const title = document.getElementById('cs-title').value.trim();
+      const emoji = document.getElementById('cs-emoji').value.trim() || '🎀';
+      if (!title) return;
+      appData.customSections = appData.customSections || [];
+      appData.customSections.push({ id: 'sec_' + Date.now(), title, emoji, items: [] });
+      saveData();
+      renderNav();
+      renderView();
+      showToast(`Created room "${title}" ♥`);
+    }
+
+    function removeCustomRoom(id) {
+      appData.customSections = (appData.customSections || []).filter(s => s.id !== id);
+      saveData();
+      renderNav();
+      renderView();
+    }
+
+    function openCustomItemModal(secId) {
+      if (!canEdit()) return;
+      openModal(`
+        <div class="p-6 space-y-4">
+          <h3 class="font-serif font-bold text-2xl">Add Note to Section</h3>
+          <input type="text" id="ci-title" placeholder="Title..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm" />
+          <textarea id="ci-text" rows="4" placeholder="Write here..." class="w-full p-2.5 rounded-xl border border-[#E3D6C5] text-sm"></textarea>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-[#EFE7DB] text-xs font-semibold">Cancel</button>
+            <button onclick="saveCustomItem('${secId}')" class="px-6 py-2 rounded-full bg-[#A61C3C] text-white text-xs font-semibold">Save ♥</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveCustomItem(secId) {
+      const sec = (appData.customSections || []).find(s => s.id === secId);
+      if (!sec) return;
+      const title = document.getElementById('ci-title').value.trim();
+      const text = document.getElementById('ci-text').value.trim();
+      if (!title || !text) return;
+      sec.items = sec.items || [];
+      sec.items.unshift({ title, text });
+      saveData();
+      closeModal();
+      renderView();
+    }
+
+    function wipeStarterSamples() {
+      appData.diaries = appData.diaries.filter(d => !d.isSample);
+      appData.letters = appData.letters.filter(l => !l.isSample);
+      appData.memories = appData.memories.filter(m => !m.isSample);
+      saveData();
+      renderView();
+      showToast('Starter sample entries removed ♥');
+    }
+
+    function downloadJSONBackup() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `My_Little_World_For_Ammar_Backup_${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup downloaded ♥');
+    }
+
+    function uploadJSONBackup(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.settings) {
+            appData = parsed;
+            saveData();
+            renderNav();
+            renderView();
+            showToast('Backup restored & synced ♥');
+          }
+        } catch {
+          showToast('Invalid backup file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================
+    // 21. PDF PRINTING & MODAL HELPERS
+    // =========================================================
+    function printSinglePDF(title, date, content) {
+      const sheet = document.getElementById('print-sheet');
+      sheet.innerHTML = `
+        <div style="font-family: 'Cormorant Garamond', Georgia, serif; max-width: 700px; margin: auto; padding: 32px; border: 1px solid #E3D6C5;">
+          <div style="text-align: center; color: #A61C3C; margin-bottom: 24px;">
+            <h2 style="margin: 0;">My Little World for Ammar ♥</h2>
+            <p style="font-size: 13px; color: #75645C;">Crafted by Maryam</p>
+          </div>
+          <h3>${title}</h3>
+          <p style="font-size: 12px; color: #75645C;">${formatDate(date)}</p>
+          <hr style="border-color: #E3D6C5; margin: 16px 0;" />
+          <p style="white-space: pre-line; line-height: 1.9; font-size: 18px;">${content}</p>
+        </div>
+      `;
+      sheet.classList.remove('hidden');
+      window.print();
+      sheet.classList.add('hidden');
+    }
+
+    function printFullBookPDF() {
+      const sheet = document.getElementById('print-sheet');
+      sheet.innerHTML = `
+        <div style="font-family: 'Cormorant Garamond', Georgia, serif; max-width: 740px; margin: auto;">
+          <h1 style="text-align: center; color: #A61C3C;">My Little World for Ammar ♥</h1>
+          <p style="text-align: center; color: #75645C;">Written by Maryam</p>
+          <hr style="margin: 24px 0;" />
+          <h2>Letters (${appData.letters.filter(l=>!l.isDraft).length})</h2>
+          ${appData.letters.filter(l=>!l.isDraft).map(l => `
+            <div style="margin-bottom: 20px; padding: 16px; border: 1px solid #E3D6C5;">
+              <h3>${esc(l.title)} — <small>${formatDate(l.date)}</small></h3>
+              <p style="white-space: pre-line; line-height: 1.8;">${esc(l.content)}</p>
+            </div>
+          `).join('')}
+          <h2>Journal Entries (${appData.diaries.length})</h2>
+          ${appData.diaries.map(d => `
+            <div style="margin-bottom: 20px; padding: 16px; border: 1px solid #E3D6C5;">
+              <h3>${esc(d.title)} — <small>${formatDate(d.date)}</small></h3>
+              <p style="white-space: pre-line; line-height: 1.8;">${esc(d.content)}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      sheet.classList.remove('hidden');
+      window.print();
+      sheet.classList.add('hidden');
+    }
+
+    function deleteRecord(collection, id) {
+      if (!canEdit()) return;
+      if (!Array.isArray(appData[collection])) return;
+      appData[collection] = appData[collection].filter(x => x.id !== id);
+      saveData();
+      renderView();
+      showToast('Removed ♥');
+    }
+
+    function openModal(html) {
+      const overlay = document.getElementById('modal-overlay');
+      const card = document.getElementById('modal-card');
+      card.innerHTML = html;
+      overlay.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    document.getElementById('modal-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-overlay') closeModal();
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      applyPalette(appData.settings.palette);
+      initFloatingRedHearts();
+      updateSoundButton();
+      drawPastMemory();
+      renderNav();
+      renderView();
+      initCloudSync();
+    });
+  </script>
+</body>
+</html>
